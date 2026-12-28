@@ -96,15 +96,27 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_c_c2c',
-      title: 'Grace CPU ↔ B300 GPU',
-      value: '900 GB/s',
-      sub: 'NVLink-C2C 内存一致互联 (双向)',
+      title: 'Grace CPU 1 ↔ B300 GPU 0 / 1',
+      value: '450 GB/s × 2',
+      sub: 'NVLink-C2C 双向合计 900 GB/s (单卡 450 GB/s)',
       color: '#95e600',
       from: new THREE.Vector3(-0.345, 0.03, 0.36),
       fromOff: new THREE.Vector3(0, 0.08, 0.06),
       to: new THREE.Vector3(-0.345, 0.03, -0.04),
       toOff: new THREE.Vector3(0, 0.08, 0),
       arcVec: new THREE.Vector3(-0.28, 0.26, 0)
+    },
+    {
+      id: 'bw_c_cpu2cpu',
+      title: 'Grace CPU 1 ↔ Grace CPU 2',
+      value: '双 CPU 一致性域',
+      sub: '900 GB/s C2C × 2 · NVL4 直连型为 300 GB/s',
+      color: '#38bdf8',
+      from: new THREE.Vector3(-0.345, 0.03, 0.36),
+      fromOff: new THREE.Vector3(0, 0.08, 0.06),
+      to: new THREE.Vector3(0.345, 0.03, 0.36),
+      toOff: new THREE.Vector3(0, 0.08, 0.06),
+      arcVec: new THREE.Vector3(0, 0.34, 0.05)
     },
     {
       id: 'bw_c_lpddr',
@@ -120,9 +132,9 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_c_nvlink5',
-      title: 'B300 → 尾部 NVLink 5 盲插背板',
-      value: '1.8 TB/s / GPU',
-      sub: '托盘 7.2 TB/s (4× 1.8 TB/s · 200G PAM4)',
+      title: 'B300 ↔ NVSwitch 5 交换背板',
+      value: '1,800 GB/s / GPU',
+      sub: '1.8 TB/s* 双向 · 单托盘 4 卡合计 7.2 TB/s*',
       color: '#f97316',
       from: new THREE.Vector3(-0.345, 0.03, -0.46),
       fromOff: new THREE.Vector3(0, 0.08, 0),

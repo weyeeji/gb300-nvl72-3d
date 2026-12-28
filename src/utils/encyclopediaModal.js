@@ -1,4 +1,5 @@
 import { ENCYCLOPEDIA_TABS, ENCYCLOPEDIA_DATA } from '../data/gb300Encyclopedia.js';
+import { renderTopologyWidget } from './topologyDiagrams.js';
 
 export function initEncyclopediaModal() {
   const modal = document.getElementById('specs-modal');
@@ -81,6 +82,9 @@ export function initEncyclopediaModal() {
     if (activeTab === 'bandwidth') {
       contentEl.innerHTML = `
         <p class="enc-intro">${d.intro}</p>
+        <div class="enc-section-label">互联带宽拓扑原理图 (点击切换 单托盘 / 双机柜 / NVL4 vs NVL72 对比)</div>
+        <div id="enc-topo-mount" style="margin-bottom:18px"></div>
+        <div class="enc-section-label">7 级全域带宽金字塔对比</div>
         <div class="enc-bars">
           ${d.bars.map((b) => `
             <div class="enc-bar-item">
@@ -95,6 +99,8 @@ export function initEncyclopediaModal() {
             </div>`).join('')}
         </div>
       `;
+      const mount = document.getElementById('enc-topo-mount');
+      if (mount) renderTopologyWidget(mount, 'tray');
       return;
     }
 
