@@ -4,6 +4,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 import { RACK_HIERARCHY, COMPONENT_SPECS, SUBPART_SPECS } from './data/gb300Specs.js';
 import { createMaterials } from './utils/materials.js';
+import { BandwidthOverlay } from './utils/bandwidthOverlay.js';
+import { initEncyclopediaModal } from './utils/encyclopediaModal.js';
 import { buildRackModel } from './models/rackModel.js';
 import { buildDualRackCluster } from './models/dualRackCluster.js';
 import { buildComputeTrayDetail } from './models/computeTrayDetail.js';
@@ -19,6 +21,7 @@ import {
 // =============================================================================
 const container = document.getElementById('canvas-container');
 const calloutsLayer = document.getElementById('callouts-layer');
+const bandwidthLayer = document.getElementById('bandwidth-layer');
 const hoverTooltip = document.getElementById('hover-tooltip');
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -117,6 +120,10 @@ const selectionHelper = new THREE.Box3Helper(selectionBox, 0x95e600);
 selectionHelper.visible = false;
 scene.add(selectionHelper);
 
+// 3D Interconnect Bandwidth Overlay + Official Encyclopedia Modal
+const bandwidthOverlay = new BandwidthOverlay(scene, bandwidthLayer);
+const encyclopediaModal = initEncyclopediaModal();
+
 // =============================================================================
 // 3. APP STATE & CAMERA ANIMATION
 // =============================================================================
@@ -159,6 +166,7 @@ const explodeSlider = document.getElementById('explode-slider');
 const explodePctEl = document.getElementById('explode-pct');
 const explodePresetBtns = document.querySelectorAll('[data-explode]');
 
+const toggleBandwidth = document.getElementById('toggle-bandwidth');
 const toggleXray = document.getElementById('toggle-xray');
 const toggleCoolant = document.getElementById('toggle-coolant');
 const toggleNvlink = document.getElementById('toggle-nvlink');
@@ -303,6 +311,14 @@ function renderInspector(specKey) {
     cta.className = 'cta-btn';
     cta.textContent = label;
     cta.addEventListener('click', () => switchMode(targetMode));
+    const specsBtn = document.createElement('button');
+    specsBtn.className = 'cta-btn secondary';
+    specsBtn.style.flex = '0 0 auto';
+    specsBtn.style.padding = '10px';
+    specsBtn.textContent = '📊 详细参数';
+    specsBtn.addEventListener('click', () => encyclopediaModal.open('compute'));
+
+    inspActions.appendChild(specsBtn);
     inspActions.appendChild(cta);
   } else {
     const backBtn = document.createElement('button');
@@ -465,9 +481,9 @@ function switchMode(mode) {
       metricsEl.innerHTML = `
         <div class="metric-pill"><span class="m-val">72</span><span class="m-lbl">B300 GPU</span></div>
         <div class="metric-pill"><span class="m-val">36</span><span class="m-lbl">Grace CPU</span></div>
+        <div class="metric-pill"><span class="m-val">1.44 EF</span><span class="m-lbl">FP4 算力</span></div>
         <div class="metric-pill"><span class="m-val">20.7 TB</span><span class="m-lbl">HBM3e</span></div>
-        <div class="metric-pill"><span class="m-val">130 TB/s</span><span class="m-lbl">NVLink 5</span></div>
-        <div class="metric-pill accent"><span class="m-val">142 kW</span><span class="m-lbl">DLC 液冷</span></div>
+        <div class="metric-pill accent"><span class="m-val">142 kW</span><span class="m-lbl">90% 液冷</span></div>
       `;
     }
   }
@@ -491,6 +507,7 @@ function switchMode(mode) {
   camBtns.forEach((b) => b.classList.toggle('active', b.dataset.cam === 'iso'));
 
   rebuildCalloutPins();
+  bandwidthOverlay.setMode(mode, 0);
   renderLeftList();
   renderInspector(MODE_ROOT_SPEC[mode]);
 }
@@ -577,6 +594,19 @@ explodePresetBtns.forEach((btn) => {
   });
 });
 
+toggleBandwidth.addEventListener('change', (e) => {
+  const on = e.target.checked;
+  bandwidthOverlay.setEnabled(on);
+  // Auto-hide normal structural callouts when Bandwidth Map turns ON to prevent overlapping text
+  if (on && calloutsEnabled) {
+    calloutsEnabled = false;
+    toggleCallouts.checked = false;
+  } else if (!on && !calloutsEnabled) {
+    calloutsEnabled = true;
+    toggleCallouts.checked = true;
+  }
+});
+
 toggleXray.addEventListener('change', (e) => {
   xrayEnabled = e.target.checked;
   views[currentMode].setXRay(xrayEnabled);
@@ -636,6 +666,7 @@ function animate() {
   if (Math.abs(explodeTarget - explodeCurrent) > 0.0005) {
     explodeCurrent += (explodeTarget - explodeCurrent) * Math.min(1, dt * 8.5);
     views[currentMode].setExplode(explodeCurrent);
+    bandwidthOverlay.setExplode(explodeCurrent);
     if (selectedObject) {
       selectionBox.setFromObject(selectedObject);
     }
@@ -657,6 +688,7 @@ function animate() {
   controls.update();
   renderer.render(scene, camera);
   updateCalloutPositions();
+  bandwidthOverlay.update(dt, camera);
 }
 
 // Start in Full 48U Rack Mode

@@ -14,6 +14,9 @@
     <!-- 3D Projected Callout Pins Layer -->
     <div id="callouts-layer"></div>
 
+    <!-- 3D Projected Interconnect Bandwidth Badges Layer -->
+    <div id="bandwidth-layer"></div>
+
     <!-- Hover Tooltip -->
     <div id="hover-tooltip" class="hidden"></div>
 
@@ -54,12 +57,17 @@
         </button>
       </nav>
 
-      <div class="top-metrics">
-        <div class="metric-pill"><span class="m-val">72</span><span class="m-lbl">B300 GPU</span></div>
-        <div class="metric-pill"><span class="m-val">36</span><span class="m-lbl">Grace CPU</span></div>
-        <div class="metric-pill"><span class="m-val">20.7 TB</span><span class="m-lbl">HBM3e</span></div>
-        <div class="metric-pill"><span class="m-val">130 TB/s</span><span class="m-lbl">NVLink 5</span></div>
-        <div class="metric-pill accent"><span class="m-val">142 kW</span><span class="m-lbl">DLC 液冷</span></div>
+      <div class="top-right-group">
+        <div class="top-metrics">
+          <div class="metric-pill"><span class="m-val">72</span><span class="m-lbl">B300 GPU</span></div>
+          <div class="metric-pill"><span class="m-val">36</span><span class="m-lbl">Grace CPU</span></div>
+          <div class="metric-pill"><span class="m-val">1.44 EF</span><span class="m-lbl">FP4 算力</span></div>
+          <div class="metric-pill"><span class="m-val">20.7 TB</span><span class="m-lbl">HBM3e</span></div>
+          <div class="metric-pill accent"><span class="m-val">142 kW</span><span class="m-lbl">90% 液冷</span></div>
+        </div>
+        <button class="specs-trigger-btn" data-open-specs="compute" title="查看官方完整参数、算力、功耗与散热手册">
+          <span>📊</span> 全景参数手册
+        </button>
       </div>
     </header>
 
@@ -83,6 +91,11 @@
           <span class="section-title">可视化图层 · OVERLAYS</span>
         </div>
         <div class="toggle-grid">
+          <label class="toggle-item highlight-toggle">
+            <input type="checkbox" id="toggle-bandwidth" />
+            <span class="toggle-box"></span>
+            <span class="toggle-text">⚡ 互联带宽图谱 <em class="tag-new">BW</em></span>
+          </label>
           <label class="toggle-item">
             <input type="checkbox" id="toggle-xray" />
             <span class="toggle-box"></span>
@@ -166,6 +179,21 @@
         <span>左键旋转</span> · <span>右键平移</span> · <span>滚轮缩放</span> · <span>单击选中部件 / 双击进入细节爆炸图</span>
       </div>
     </footer>
+    <!-- Official Full Specs / Compute / Power / Thermal Encyclopedia Modal -->
+    <div id="specs-modal" class="modal-backdrop hidden">
+      <div class="modal-window">
+        <div class="modal-header">
+          <div>
+            <div class="insp-badge">OFFICIAL ENGINEERING REFERENCE · BLACKWELL ULTRA</div>
+            <h2>NVIDIA GB300 NVL72 全景技术参数手册</h2>
+            <p class="modal-sub">完整涵盖单卡 B300 / Grace CPU、FP4–FP64 算力矩阵、全域互联带宽、142kW 供电与 90% 液冷散热工程指标</p>
+          </div>
+          <button id="close-specs-modal" class="modal-close-btn" title="关闭 (Esc)">✕</button>
+        </div>
+        <div class="modal-tabs" id="specs-modal-tabs"></div>
+        <div class="modal-content" id="specs-modal-content"></div>
+      </div>
+    </div>
   </div>
 
   <script type="module" src="/src/main.js"></script>

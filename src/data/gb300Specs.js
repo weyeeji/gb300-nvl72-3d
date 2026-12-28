@@ -99,12 +99,12 @@ export const COMPONENT_SPECS = {
     title: 'NVIDIA GB300 NVL72 整机柜',
     subtitle: '72× Blackwell Ultra GPU + 36× Grace CPU 机柜级 AI 超算',
     specs: [
-      { k: '整柜尺寸 (H×W×D)', v: '2495 × 600 × 1068 mm' },
-      { k: '满配重量', v: '~1,580 kg (3,480 lbs)' },
-      { k: '计算核心规模', v: '72× B300 + 36× Grace' },
-      { k: 'HBM3e 显存总量', v: '20.7 TB (288GB/GPU)' },
-      { k: 'NVLink 5 互联带宽', v: '130 TB/s 全互连域' },
-      { k: '整柜热设计功耗', v: '132–142 kW (峰值 155kW)' }
+      { k: '整柜尺寸 / 满配重', v: '2495×600×1068mm · 1.58t' },
+      { k: 'FP4 峰值算力', v: '1.44 ExaFLOPS (稀疏)' },
+      { k: 'FP8 / BF16 算力', v: '720 / 360 PFLOPS (稀疏)' },
+      { k: '统一高速内存', v: '20.7TB HBM3e + 17.3TB' },
+      { k: '柜内 / 跨柜带宽', v: '130 TB/s · 57.6 Tb/s' },
+      { k: '整柜功耗 / 液冷', v: '142 kW (90% DLC 液冷)' }
     ],
     desc: 'NVIDIA GB300 NVL72 基于 48U MGX / ORv3 架构打造，将 18 个 1U 计算托盘（上 10 + 下 8）与中央 9 个 1U NVLink 5 交换托盘通过背部无源铜缆背板盒融合为单个巨型 GPU 域。约 90% 热量通过微通道铜冷板与红蓝盲插液冷分水器直接带走。点击机柜任意部件可高亮并进入精细爆炸图。',
     actionLabel: '☍ 查看双机柜 144-GPU 互联拓扑',
@@ -317,12 +317,12 @@ export const SUBPART_SPECS = {
     title: 'NVIDIA Blackwell Ultra (B300) GPU',
     subtitle: '双满光罩硅片 CoWoS-L 封装 + 8× 12-Hi HBM3e (288 GB)',
     specs: [
-      { k: '单卡显存容量', v: '288 GB HBM3e (8 堆栈)' },
-      { k: '显存带宽', v: '8 TB/s / GPU' },
-      { k: '芯片间互联', v: '10 TB/s NV-HBI 双芯直连' },
-      { k: 'FP4 AI 算力', v: '15 PFLOPS (稀疏推理)' },
-      { k: 'NVLink 5 带宽', v: '1.8 TB/s 双向 / GPU' },
-      { k: '单卡 TDP', v: '~1,400 W (直触液冷)' }
+      { k: '单卡显存 / 带宽', v: '288 GB HBM3e · 8 TB/s' },
+      { k: 'FP4 算力 (稠/稀)', v: '15 / 20 PFLOPS' },
+      { k: 'FP8 / BF16 算力', v: '5/10 PF · 2.5/5 PF' },
+      { k: '双硅片 NV-HBI', v: '10 TB/s (2,080亿晶体管)' },
+      { k: 'NVLink 5 / 跨机', v: '1.8 TB/s · 800 Gb/s' },
+      { k: '单卡 TDP / 流量', v: '1,400 W · ~1.7 LPM 液冷' }
     ],
     desc: 'B300 (Blackwell Ultra) 是 GB300 NVL72 的绝对核心：采用台积电 4NP 工艺制造的两颗极限光罩尺寸硅片通过 10 TB/s NV-HBI 硅桥无缝合二为一，周围排布 8 颗 12 层堆叠 HBM3e 显存达到惊人的 288 GB 单卡容量，专攻万亿参数推理与长上下文 AI 工厂。'
   },
@@ -331,10 +331,12 @@ export const SUBPART_SPECS = {
     title: 'NVIDIA Grace CPU (72-Core)',
     subtitle: '与两颗 B300 通过 900 GB/s NVLink-C2C 内存一致互联',
     specs: [
-      { k: 'CPU 核心架构', v: '72 核 Arm Neoverse V2' },
-      { k: '板载内存', v: 'LPDDR5X ECC (低功耗高带宽)' },
-      { k: 'CPU-GPU 互联', v: '900 GB/s NVLink-C2C' },
-      { k: '单托盘总数', v: '2× Grace (144 核)' }
+      { k: 'CPU 核心 / 缓存', v: '72核 Neoverse V2 · 117MB L3' },
+      { k: '板载内存容量', v: '480 GB LPDDR5X ECC' },
+      { k: 'CPU 内存带宽', v: '512 GB/s (整柜 17.3TB)' },
+      { k: 'CPU ↔ GPU 互联', v: '900 GB/s NVLink-C2C' },
+      { k: '单颗 TDP / 流量', v: '~300 W · ~0.7 LPM 液冷' },
+      { k: '整柜 CPU 总核数', v: '36× Grace = 2,592 核' }
     ],
     desc: '每块 Bianca 主板集成 1 颗 72 核 NVIDIA Grace CPU，四周高密度焊接 ECC LPDDR5X 内存颗粒，通过 900 GB/s 的 NVLink-C2C 高速一致性总线直连 2 颗 B300 GPU，消除传统 PCIe 瓶颈，让 GPU 直接高速访问主机内存池。'
   },
