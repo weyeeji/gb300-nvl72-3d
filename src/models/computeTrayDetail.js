@@ -420,8 +420,8 @@ export function buildComputeTrayDetail(mats) {
   tagPart(rearConnGroup, {
     partId: 'part_nvlink_conn',
     specKey: 'part_nvlink_conn',
-    label: '背部 NVLink 5 盲插接口 & 50V 直流电源夹',
-    subLabel: '一推即插直连背部铜缆背板盒与 1400A 直流母排'
+    label: '4× NVLink 5 盲插背板接口 & 50V 电源夹',
+    subLabel: '每卡 1 个盲插块 (共 72 链路 / 288 对铜缆) + 50V DC 母排夹'
   });
   interactiveGroups.set('part_nvlink_conn', rearConnGroup);
 

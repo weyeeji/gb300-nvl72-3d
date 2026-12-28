@@ -437,8 +437,8 @@ export function buildRackModel(mats) {
     partId: 'dc_busbar',
     specKey: 'dc_busbar',
     targetMode: 'power',
-    label: '50V DC 1400A 垂直中心直流母排',
-    subLabel: '无电缆盲插大电流直流配电干线'
+    label: '50V DC 上下分区直流铜母排 (各 1400A · 合共 2,800A)',
+    subLabel: '上 4 框 + 下 4 框双区 50V DC 盲插干线 (支撑 142 kW)'
   });
   interactiveGroups.set('dc_busbar', busbarGroup);
 

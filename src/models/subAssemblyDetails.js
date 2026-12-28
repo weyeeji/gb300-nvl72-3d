@@ -334,7 +334,7 @@ export function buildPowerShelfDetail(mats) {
   clipGroup.add(blade, vertBar);
   root.add(clipGroup);
   exp.add(clipGroup, new THREE.Vector3(0, 0, -0.52));
-  tagPart(clipGroup, { partId: 'psu_busbar_clip', specKey: 'psu_busbar_clip', label: '50V DC 1400A 中心母排刀片接口', subLabel: '大电流镀银铜夹直连机柜垂直直流母排' });
+  tagPart(clipGroup, { partId: 'psu_busbar_clip', specKey: 'psu_busbar_clip', label: '50V DC 中心母排大电流刀片接口', subLabel: '大电流镀银铜夹直连机柜双区 2,800A (各1400A) 垂直母排' });
   interactiveGroups.set('psu_busbar_clip', clipGroup);
 
   const calloutDefs = [

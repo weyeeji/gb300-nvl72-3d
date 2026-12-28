@@ -180,6 +180,51 @@ export function initEncyclopediaModal() {
           </table>
         </div>
       `;
+      return;
+    }
+
+    if (activeTab === 'anatomy') {
+      contentEl.innerHTML = `
+        <p class="enc-intro">${d.intro}</p>
+        <div class="enc-section-label">一、48U MGX 机柜逐层 U 位排布逻辑 (从顶到底)</div>
+        <div class="enc-table-wrap">
+          <table class="enc-table">
+            <thead>
+              <tr>${d.elevationHeaders.map((th) => `<th>${th}</th>`).join('')}</tr>
+            </thead>
+            <tbody>
+              ${d.elevationRows.map((row) => `
+                <tr>
+                  <td class="col-val" style="color:#95e600;white-space:nowrap">${row[0]}</td>
+                  <td class="col-key">${row[1]}</td>
+                  <td class="col-muted">${row[2]}</td>
+                  <td style="color:#cbd5e1">${row[3]}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="enc-section-label" style="margin-top:18px">二、核心工程数字的精确数学推导 (拒绝黑盒记忆)</div>
+        <div class="enc-silicon-grid" style="margin-bottom:18px">
+          ${d.mathProof.map((m) => `
+            <div class="enc-card">
+              <div class="enc-card-badge">FIRST-PRINCIPLES MATH</div>
+              <h3>${m.title}</h3>
+              <div style="font-family:var(--font-mono);font-size:11.5px;color:#38bdf8;background:rgba(14,165,233,0.1);border:1px solid rgba(56,189,248,0.3);border-radius:7px;padding:8px 10px;margin-bottom:9px;line-height:1.45">${m.formula}</div>
+              <div style="font-size:12px;color:#cbd5e1;line-height:1.55">${m.detail}</div>
+            </div>`).join('')}
+        </div>
+
+        <div class="enc-section-label">三、NVIDIA AI 工厂官方全栈软件生态</div>
+        <div class="enc-kpi-grid" style="grid-template-columns:repeat(2,1fr)">
+          ${d.softwareStack.map((sw) => `
+            <div class="enc-card">
+              <div class="enc-card-badge">${sw.role}</div>
+              <h3>${sw.name}</h3>
+              <div style="font-size:12px;color:#cbd5e1;line-height:1.55">${sw.desc}</div>
+            </div>`).join('')}
+        </div>
+      `;
     }
   }
 

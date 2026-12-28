@@ -85,8 +85,8 @@ export const RACK_HIERARCHY = [
   {
     id: 'dc_busbar',
     uRange: 'Rear Center',
-    name: '50V DC 1400A 中心母排',
-    short: '盲插直流供电',
+    name: '50V DC 双区 2800A 直流母排',
+    short: '上下各 1400A 盲插',
     color: '#eab308',
     targetMode: 'power',
     specKey: 'dc_busbar'
@@ -136,7 +136,7 @@ export const COMPONENT_SPECS = {
     actionMode: 'rack',
     subparts: [
       { id: 'dual_rail_optics', name: '800G 轨道优化光纤集群 (Rail 0–3)', detail: '144 条 800Gb/s OSFP 光缆 · 顶部桥架直连中央 Q3400' },
-      { id: 'dual_net_rack', name: '中央 Quantum-X800 & Spectrum-X 网络柜', detail: '4× Q3400 800G IB 交换机 + 2× SN5600 存储交换机 + OOB' },
+      { id: 'dual_net_rack', name: '中央 Quantum-X800 & Spectrum-X 网络柜', detail: '1× Q3400 (144口) 或 2× Q3200 (4×36口) + 2× SN5600 存储 + OOB' },
       { id: 'dual_cdu_loop', name: 'In-Row CDU 液冷分配单元 & 红蓝并联干管', detail: '600kW+ 闭式换热 · 蓝色并供 / 红色并回 + 隔离球阀' },
       { id: 'dual_power_busway', name: '顶部 A+B 双路 415V 三相封闭母线槽', detail: '284 kW 额定 / 310 kW 峰值冗余配电干线' },
       { id: 'dual_storage_oob', name: 'BlueField-3 存储光纤 & SN2201 管理上联', detail: '36× 400G DPU 存储卸载 + 双柜带外 BMC 监控汇聚' },
@@ -167,7 +167,7 @@ export const COMPONENT_SPECS = {
       { id: 'part_coldplate', name: '直触式微通道纯铜液冷组件', detail: '6 组精雕铜冷板 + 内置蓝/红管路 + 后部无滴漏 QD 快插阀' },
       { id: 'part_cx8', name: 'ConnectX-8 SuperNIC 夹层网卡 (×4)', detail: '单卡 800 Gb/s Quantum-X800 IB / Spectrum-X 以太网' },
       { id: 'part_bf3', name: 'BlueField-3 DPU & 前端 E1.S 存储', detail: '网络/安全/存储硬件卸载 + 8× 热插拔 E1.S NVMe SSD' },
-      { id: 'part_nvlink_conn', name: '背部 NVLink 5 盲插连接器 & 50V 电源夹', detail: '直插背部铜缆背板盒与 1400A 直流母排，免人工接线' }
+      { id: 'part_nvlink_conn', name: '4× NVLink 5 盲插背板 & 50V 电源夹', detail: '每卡1个盲插块 (72链路/288对铜缆) + 50V DC 双区母排夹' }
     ]
   },
 
@@ -228,13 +228,13 @@ export const COMPONENT_SPECS = {
       { k: '转换效率', v: '>97.5% 80PLUS Titanium' },
       { k: '输入规格', v: '415V 三相交流输入' }
     ],
-    desc: '为应对 GB300 NVL72 132–142 kW 标称功耗（峰值 155 kW+），机柜上下各布置 4 组 1U 33 kW 高密度电源框。每个电源框可热插拔 6 个 5.5 kW 钛金级 PSU 模块，统一将三相交流电转换为 50V 直流电，经由背部 1400A 垂直铜母排直接输送至所有计算与交换托盘，消除托盘内部笨重的 AC-DC 转换电路。',
+    desc: '为应对 GB300 NVL72 132–142 kW 标称功耗（峰值 155 kW+），机柜上下各布置 4 组 1U 33 kW 高密度电源框。每个电源框可热插拔 6 个 5.5 kW 钛金级 PSU 模块，统一将三相交流电转换为 50V 直流电，经由背部上下双区各 1400A（合共 2,800A）垂直铜母排直接输送至所有计算与交换托盘，消除托盘内部笨重的 AC-DC 转换电路。',
     actionLabel: '⚡ 打开 33kW 电源框爆炸图',
     actionMode: 'power',
     subparts: [
       { id: 'psu_modules', name: '6× 5.5 kW 热插拔钛金 PSU 模块', detail: '前抽式独立把手与状态灯，单模块故障在线秒级更换' },
       { id: 'psu_backplane', name: '高压三相 AC 分配背板 & 控制板', detail: '集成智能均流管理与 PMBus 遥测监控' },
-      { id: 'psu_busbar_clip', name: '50V DC 1400A 中心母排刀片接口', detail: '大电流镀银铜夹直接咬合机柜垂直直流母排' }
+      { id: 'psu_busbar_clip', name: '50V DC 中心母排大电流刀片接口', detail: '大电流镀银铜夹直接咬合机柜双区 2,800A 垂直直流母排' }
     ]
   },
 
@@ -494,7 +494,7 @@ export const SUBPART_SPECS = {
   psu_busbar_clip: {
     category: '50V DC BUSBAR INTERFACE',
     title: '中心母排大电流刀片连接器',
-    subtitle: '直连机柜背部 1400A 直流铜母排',
+    subtitle: '直连机柜背部双区 2,800A (各 1400A) 直流铜母排',
     specs: [
       { k: '输出电压', v: '50V – 51V DC' },
       { k: '盲插电流', v: '单框最高 >650 A 汇流' }
@@ -588,16 +588,16 @@ export const SUBPART_SPECS = {
       { k: '下电方式', v: '插接箱 (Tap-Off Box) + 垂直电缆' },
       { k: '柜内转换', v: '每柜独立 8× 33kW 电源框转 50V DC' }
     ],
-    desc: '两台 GB300 NVL72 满载近 300 kW，机房通常在机柜列正上方架设 A 路（金色）与 B 路（铜橙色）两根重型 415V 封闭母线槽，通过顶部插接箱分别向 Rack #1 与 Rack #2 的上下 8 个 33 kW 电源框双路供电；机柜内部仍保持各自独立的 50V DC 1400A 直流母排。'
+    desc: '两台 GB300 NVL72 满载近 300 kW，机房通常在机柜列正上方架设 A 路（金色）与 B 路（铜橙色）两根重型 415V 封闭母线槽，通过顶部插接箱分别向 Rack #1 与 Rack #2 的上下 8 个 33 kW 电源框双路供电；机柜内部仍保持各自独立的 50V DC 上下双区 2,800A 直流母排。'
   },
   dual_storage_oob: {
     category: 'STORAGE & OUT-OF-BAND MANAGEMENT',
     title: 'BlueField-3 存储光纤 & SN2201 管理上联',
     subtitle: '计算网与存储/管理网物理隔离 · 保障大模型 Checkpoint 吞吐',
     specs: [
-      { k: '存储卸载网卡', v: '36× BlueField-3 DPU (400Gb/s)' },
-      { k: '双柜存储带宽', v: '14.4 Tb/s 聚合存储吞吐' },
-      { k: '带外管理汇聚', v: '4× SN2201 → 管理核心冗余上联' }
+      { k: '存储卸载网卡', v: '36× 双口 BlueField-3 (72×400G)' },
+      { k: '双柜存储带宽', v: '28.8单 / 57.6双 Tb/s' },
+      { k: '带外管理汇聚', v: '4× SN2201 → 4根上联线汇聚' }
     ],
     desc: '每台机柜的 18 颗 BlueField-3 DPU 走独立的紫色光纤通道接入中央 Spectrum-X 存储交换机，负责高速读写并行文件系统（GPFS/Lustre/WEKA）与模型 Checkpoint；两台机柜顶部的 SN2201 带外管理交换机则将 36 个节点 BMC、电源与 CDU 漏液告警统一汇入运维管理网。'
   },

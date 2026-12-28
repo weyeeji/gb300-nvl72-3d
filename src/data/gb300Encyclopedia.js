@@ -338,16 +338,17 @@ export const ENCYCLOPEDIA_TABS = [
   { id: 'bandwidth', label: '⇄ 全域互联带宽' },
   { id: 'power', label: '🔋 供电与能耗拆解' },
   { id: 'thermal', label: '❄ 液冷与散热工程' },
-  { id: 'compare', label: '⚖ GB200 vs GB300' }
+  { id: 'compare', label: '⚖ GB200 vs GB300' },
+  { id: 'anatomy', label: '🏗️ 机柜解剖 & 软件栈' }
 ];
 
 export const ENCYCLOPEDIA_DATA = {
   compute: {
     intro: 'NVIDIA GB300 NVL72（Blackwell Ultra）专为万亿参数 MoE 大模型推理、Test-Time Scaling 深度思考与 Agentic AI 工厂设计，单机柜稀疏 FP4 算力突破 1.44 ExaFLOPS（百亿亿次），推理吞吐相比 Hopper 提升最高 50×。',
     highlights: [
-      { k: '单柜 FP4 峰值 (稀疏)', v: '1.44 ExaFLOPS', sub: '1.08 ExaFLOPS 稠密' },
-      { k: '单卡 B300 FP4', v: '20 PFLOPS', sub: '15 PFLOPS 稠密 (1.5× B200)' },
-      { k: '双柜 144-GPU FP4', v: '2.88 ExaFLOPS', sub: '2.16 ExaFLOPS 稠密' },
+      { k: '单柜 FP4 稠密 (+50%)', v: '1.08 ExaFLOPS', sub: '1,080 PFLOPS (较 GB200 720 PF 提升 1.5×)' },
+      { k: '单柜 FP4 稀疏峰值', v: '1.44 ExaFLOPS', sub: '1,440 PFLOPS (单卡 15稠 / 20稀 PF)' },
+      { k: '双柜 144-GPU FP4', v: '2.16 / 2.88 EF', sub: '稠密 2.16 EF · 稀疏 2.88 EF' },
       { k: '统一高速内存池', v: '~38 TB / 柜', sub: '20.7 TB HBM3e + 17.3 TB LPDDR5X' }
     ],
     tableHeaders: ['计算精度格式', '单卡 B300 GPU (稠密 / 稀疏)', '1U 托盘 4× GPU', '单柜 NVL72 (72× GPU)', '双柜集群 (144× GPU)'],
@@ -398,10 +399,10 @@ export const ENCYCLOPEDIA_DATA = {
         badge: 'SWITCH & NETWORKING SILICON',
         title: 'NVSwitch 5 + ConnectX-8 + BlueField-3',
         items: [
-          ['NVSwitch 5 (×18)', 'TSMC 4NP · 500 亿晶体管 · 7.2 TB/s/芯片 · SHARP v4'],
-          ['ConnectX-8 (×72)', '每 GPU 独享 800 Gb/s (PCIe Gen6 x16 集成交换)'],
-          ['BlueField-3 (×18)', '每托盘 1 颗 B3240 DPU · 400 Gb/s 存储/安全卸载'],
-          ['本地 NVMe 存储', '每托盘 4–8× E1.S 热插拔 + 1× M.2 OS 系统盘']
+          ['NVSwitch 5 (×18)', 'TSMC 4NP · 500亿晶体管 · 72口×100GB/s = 7.2 TB/s双向/芯片 · SHARP v4'],
+          ['ConnectX-8 (×72)', '每GPU独享 800 Gb/s 单向 (1.6 Tb/s 双向) · PCIe Gen6 x16'],
+          ['BlueField-3 (×18–36)', '双口 400G B3240 DPU · 存储/安全/东西向硬件卸载'],
+          ['本地 NVMe 存储', '每托盘最多 8× E1.S (PCIe Gen5 x4) + 1× 内部 M.2 OS 盘']
         ]
       }
     ]
@@ -461,18 +462,45 @@ export const ENCYCLOPEDIA_DATA = {
   },
 
   compare: {
-    intro: '相比上一代 GB200 NVL72，GB300 NVL72（Blackwell Ultra）在保持 48U 机柜外形与 130 TB/s NVLink 5 铜缆背板兼容的基础上，重点将显存扩容 50%、跨机网络翻倍至 800G、FP4 推理算力跃升 1.5×，并补齐超级电容削峰能力。',
+    intro: '相比上一代 GB200 NVL72，GB300 NVL72（Blackwell Ultra）在保持 48U 机柜与 130 TB/s NVLink 5 铜缆背板架构兼容的基础上，实现四大关键跨越：FP4 稠密算力跃升 1.5×（720 → 1,080 PFLOPS）、注意力加速 2×、单卡 HBM3e 扩容 50%（192 → 288 GB）、跨机柜网络翻倍至 800G（ConnectX-8），并引入超级电容瞬态削峰。',
     tableHeaders: ['关键维度', 'NVIDIA GB200 NVL72 (Blackwell)', 'NVIDIA GB300 NVL72 (Blackwell Ultra)', '核心跃升'],
     tableRows: [
-      ['GPU 芯片与 TDP', '72× B200 (~1,200 W/卡)', '72× B300 Ultra (1,400 W/卡)', '+16.7% 功耗释放'],
-      ['单卡 HBM3e 显存', '186–192 GB / GPU', '288 GB / GPU (12-Hi 堆栈)', '+50% 显存容量'],
-      ['整柜 HBM3e 总量', '~13.5 TB', '~20.7 TB (+17.3 TB LPDDR5X)', '单柜 ~38 TB 统一快存'],
-      ['整柜 FP4 峰值算力', '~0.96 ExaFLOPS (稀疏)', '1.44 ExaFLOPS (稀疏)', '1.5× FP4 / 2× Attention'],
-      ['跨机横向网络', 'ConnectX-7 (400 Gb/s/GPU)', 'ConnectX-8 (800 Gb/s/GPU)', '2× 跨机柜带宽 (57.6 Tb/s)'],
-      ['柜内 NVLink 5', '130 TB/s (1.8 TB/s/GPU)', '130 TB/s (1.8 TB/s/GPU)', '保持全互连无阻塞铜缆'],
-      ['整柜标称功耗', '~120 kW (峰值 ~135 kW)', '132 – 142 kW (峰值 155 kW)', '新增 65 J/GPU 电容削峰'],
-      ['液冷覆盖程度', '计算托盘液冷 + 部分混合风冷', '计算 + NVSwitch 全原生直接液冷', '90% DLC · 最高 45°C 温水'],
-      ['物理尺寸与满配重', '48U MGX · ~1,360–1,450 kg', '48U MGX (2495×600×1068mm) · ~1,580 kg', '高密度液冷与电容模块增重']
+      ['GPU 芯片与 TDP', '72× B200 (~1,200 W/卡)', '72× B300 Ultra (1,400 W/卡)', '+16.7% 功耗与散热释放'],
+      ['单卡 HBM3e 显存', '186–192 GB / GPU', '288 GB 原始 (~279 GB 可用 · 12-Hi)', '+50% 显存容量'],
+      ['整柜 HBM3e 总量', '~13.5 TB (+17.3 TB LPDDR5X)', '~20.7 TB (+17.3 TB LPDDR5X)', '单柜 ~38 TB 统一快存'],
+      ['整柜 FP4 稠密算力', '720 PFLOPS (10 PF/卡)', '1,080 PFLOPS (~1.1 EF · 15 PF/卡)', '1.5× FP4 稠密 / 2× Attention'],
+      ['整柜 FP4 稀疏上限', '1,440 PFLOPS (1.44 EF)', '1,440 PFLOPS (1.44 EF)', '稀疏上限一致，稠密效率大增'],
+      ['跨机横向网络', 'ConnectX-7 (400 Gb/s 单向/卡)', 'ConnectX-8 (800 Gb/s 单向/卡)', '2× 跨柜带宽 (57.6单/115.2双 Tb/s)'],
+      ['柜内 NVLink 5', '65单 / 130双 TB/s (1.8 TB/s双/卡)', '65单 / 130双 TB/s (1.8 TB/s双/卡)', '5,184 根无源铜缆全互连'],
+      ['整柜标称功耗', '~120 kW (峰值 ~135 kW)', '132 – 142 kW (峰值 155 kW)', '新增 65 J/GPU 超级电容削峰'],
+      ['液冷覆盖程度', '计算托盘液冷 + 部分混合风冷', '计算 + NVSwitch 全原生直接液冷', '90% DLC · 支持 25–45°C 温水'],
+      ['物理尺寸与满配重', '48U MGX · ~1,360–1,450 kg', '48U MGX (2495×600×1068mm) · ~1,580 kg', '高密液冷与储能模块增重']
+    ]
+  },
+
+  anatomy: {
+    intro: '本页汇总 NVIDIA GB300 NVL72 官方白皮书与参考架构中的四大核心工程知识：48U 逐层 U 位排布逻辑、5,184 根无源铜缆与 130 TB/s 的精确数学推导、双机柜 144-GPU 真实配线清单，以及配套 AI 工厂全栈软件。',
+    elevationHeaders: ['U 位区间', '硬件模块', '数量与规格', '架构设计原因'],
+    elevationRows: [
+      ['U47–U48', 'SN2201 带外管理交换机', '2× 1U (48×1GbE + 4×100G)', '顶置便于机房管理上联，直流母排冗余供电'],
+      ['U43–U46', '上部 33 kW 直流电源框', '4× 1U (24× 5.5kW 钛金 PSU)', '输出 132 kW 冗余容量，向直流母排上区 (1400A) 供电'],
+      ['U33–U42', '上部 GB300 计算托盘', '10× 1U (40× B300 + 20× Grace)', '紧邻中央交换区上方，缩短无源铜缆走线长度'],
+      ['U24–U32', '中央 NVLink 5 交换托盘', '9× 1U (18× 第五代 NVSwitch)', '居中布置使上 10 / 下 8 计算托盘铜缆等长、损耗最小'],
+      ['U16–U23', '下部 GB300 计算托盘', '8× 1U (32× B300 + 16× Grace)', '与上部 10 托盘合计 18 托盘 = 72 GPU + 36 CPU'],
+      ['U12–U15', '下部 33 kW 直流电源框', '4× 1U (24× 5.5kW 钛金 PSU)', '与上部平衡重心，向直流母排下区 (1400A) 供电'],
+      ['U08–U11', 'BBU / 超级电容储能框', '储能 ~65 J/GPU (~4.68 kJ/柜)', '毫秒级释放电流平滑大模型同步尖峰 (~30% 削峰)'],
+      ['U01–U07', '液冷底座接口 & 漏液检测', '红蓝主接口 + 全周漏液传感绳', '承接外部 CDU 并联管路，底部承重稳固全柜 ~1.58 吨']
+    ],
+    mathProof: [
+      { title: '为什么刚好是 5,184 根铜缆？', formula: '72 GPU × 18 条 NVLink 5 链路 × 4 对双轴差分铜缆 (2 TX + 2 RX, 200G PAM4) = 5,184 根', detail: '每托盘 4 卡尾部有 4 个专用盲插连接器（每托盘 288 对铜缆 × 18 托盘 = 5,184 根），总长超 2 英里 (3.2 km)，相比光互联省电约 20 kW/柜。' },
+      { title: '为什么整柜 NVLink 恰好是 130 TB/s？', formula: '18 颗 NVSwitch 5 × 每颗 72 口 (直连全部 72 GPU 各 1 口) × 100 GB/s 双向 = 129.6 TB/s ≈ 130 TB/s', detail: '每颗 GPU 的 18 条链路分别插向 18 颗不同的 NVSwitch 芯片（18 × 100 GB/s = 1.8 TB/s 双向 / 900 GB/s 单向），实现 72 卡任意点对点 1 跳无阻塞通信。' },
+      { title: '为什么两台 GB300 只需 72 根 Y 线或 144 根光纤？', formula: '2 柜 × 72 ConnectX-8 (800G) = 144 口 → 刚好插满 1 台 Q3400 (72 个 1.6T 双口笼) 或 2 台 Q3200 (4×36口)', detail: '两台机柜单层叶交换机即可无阻塞打通（不需要 Spine 层）；短距用 1拖2 Y型分支线仅 72 根，长距用单口 MPO 光纤为 144 根（288 是两端插头数，非线缆数）。' }
+    ],
+    softwareStack: [
+      { name: 'NVIDIA Dynamo', role: 'AI 工厂分布式推理操作系统', desc: '将大模型推理的 Prefill（预填充）与 Decode（解码）阶段动态解耦调度到不同 GB300 节点，配合 KV Cache 感知路由实现最高 Token/$ 吞吐。' },
+      { name: 'TensorRT-LLM & FP4', role: 'Blackwell Ultra 推理引擎', desc: '原生调用 B300 增强型 FP4 微张量缩放与 2× Attention 硬件加速，将 671B–万亿级 MoE 模型常驻 20.7 TB HBM3e 内极速推理。' },
+      { name: 'NCCL + SHARP v4', role: '集合通信与网内计算', desc: '柜内通过 NVLink 5 18 颗 NVSwitch、跨柜通过 Quantum-X800 Q3400 直接在交换芯片内部完成 AllReduce 归约，大幅降低通信延迟。' },
+      { name: 'NVIDIA Mission Control', role: '液冷机柜自动化运维中枢', desc: '统一监控 18× BMC、8× 电源框、超级电容与 CDU 液冷压力/温度/漏液传感，支持节点异常自动隔离与大模型训练断点无感自愈恢复。' }
     ]
   }
 };

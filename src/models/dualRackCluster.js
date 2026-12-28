@@ -206,7 +206,7 @@ export function buildDualRackCluster(mats) {
     partId: 'dual_net_rack',
     specKey: 'dual_net_rack',
     label: '中央 Quantum-X800 & Spectrum-X 网络柜',
-    subLabel: '4× Q3400 800G 轨道叶交换机 + 2× SN5600 存储交换 + OOB'
+    subLabel: '1× Q3400 (144口) 或 2× Q3200 (4×36口) + 2× SN5600 存储 + OOB'
   });
   interactiveGroups.set('dual_net_rack', netRackGroup);
 
@@ -274,7 +274,7 @@ export function buildDualRackCluster(mats) {
     partId: 'dual_rail_optics',
     specKey: 'dual_rail_optics',
     label: '800G 轨道优化光纤网络 (Rail 0–3)',
-    subLabel: '144× 800Gb/s OSFP 光缆 (115.2 Tb/s) · 经顶部桥架直连中央 Q3400'
+    subLabel: '72根Y型线或144根MPO · 跨柜 57.6单 / 115.2双 Tb/s'
   });
   interactiveGroups.set('dual_rail_optics', railOpticsGroup);
   addExplode(railOpticsGroup, new THREE.Vector3(0, 0.46, 0.22));
@@ -530,8 +530,8 @@ export function buildDualRackCluster(mats) {
   // ---------------------------------------------------------------------------
   const calloutDefs = [
     { id: 'dual_power_busway', label: 'A+B 双路 415V 封闭母线槽 (284kW)', base: new THREE.Vector3(0.45, 3.08, -0.24), offset: new THREE.Vector3(0, 0.65, -0.12), specKey: 'dual_power_busway' },
-    { id: 'dual_rail_optics', label: '800G 轨道优化光纤 (Rail 0–3 · 115.2Tb/s)', base: new THREE.Vector3(-0.68, 2.74, 0.48), offset: new THREE.Vector3(0, 0.46, 0.22), specKey: 'dual_rail_optics' },
-    { id: 'dual_net_rack', label: '中央 Quantum-X800 网络柜 (4× Q3400)', base: new THREE.Vector3(0, 1.98, 0.56), offset: new THREE.Vector3(0, 0, 0), specKey: 'dual_net_rack' },
+    { id: 'dual_rail_optics', label: '800G 轨道光纤 (72 Y线/144 MPO · 57.6单/115.2双 Tb/s)', base: new THREE.Vector3(-0.68, 2.74, 0.48), offset: new THREE.Vector3(0, 0.46, 0.22), specKey: 'dual_rail_optics' },
+    { id: 'dual_net_rack', label: '中央 Quantum-X800 交换柜 (1×Q3400 / 2×Q3200)', base: new THREE.Vector3(0, 1.98, 0.56), offset: new THREE.Vector3(0, 0, 0), specKey: 'dual_net_rack' },
     { id: 'dual_storage_oob', label: 'BlueField-3 存储 & OOB 管理光纤', base: new THREE.Vector3(0.68, 1.38, 0.52), offset: new THREE.Vector3(0, 0.28, 0.36), specKey: 'dual_storage_oob' },
     { id: 'dual_rack_1', label: 'GB300 NVL72 机柜 #1 (72 GPU)', base: new THREE.Vector3(RACK1_X, 1.55, 0.58), offset: new THREE.Vector3(-0.38, 0, 0), specKey: 'dual_rack_1' },
     { id: 'dual_rack_2', label: 'GB300 NVL72 机柜 #2 (72 GPU)', base: new THREE.Vector3(RACK2_X, 1.55, 0.58), offset: new THREE.Vector3(0.38, 0, 0), specKey: 'dual_rack_2' },
