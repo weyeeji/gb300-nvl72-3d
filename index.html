@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVIDIA GB300 NVL72 — 3D 机柜与主板爆炸图交互系统</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 3D WebGL Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- 3D Projected Callout Pins Layer -->
+    <div id="callouts-layer"></div>
+
+    <!-- Hover Tooltip -->
+    <div id="hover-tooltip" class="hidden"></div>
+
+    <!-- Top Header Bar -->
+    <header class="top-bar">
+      <div class="brand-block">
+        <div class="nv-badge">
+          <span class="nv-dot"></span>
+          <span>NVIDIA BLACKWELL ULTRA</span>
+        </div>
+        <div class="brand-title">
+          <h1>GB300 NVL72</h1>
+          <span class="brand-sub">48U 全液冷机柜 &amp; Bianca 主板 3D 交互爆炸图</span>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" id="mode-tabs">
+        <button class="mode-tab active" data-mode="rack">
+          <span class="tab-icon">▤</span> 整机柜 48U
+        </button>
+        <button class="mode-tab" data-mode="dual">
+          <span class="tab-icon">☍</span> 双机柜互联 144-GPU
+        </button>
+        <button class="mode-tab" data-mode="compute">
+          <span class="tab-icon">❖</span> 计算托盘 / 主板
+        </button>
+        <button class="mode-tab" data-mode="switch">
+          <span class="tab-icon">⇄</span> NVLink 交换托盘
+        </button>
+        <button class="mode-tab" data-mode="cartridge">
+          <span class="tab-icon">≋</span> 铜缆背板盒
+        </button>
+        <button class="mode-tab" data-mode="power">
+          <span class="tab-icon">⚡</span> 33kW 电源框
+        </button>
+        <button class="mode-tab" data-mode="cooling">
+          <span class="tab-icon">❄</span> 液冷与备电
+        </button>
+      </nav>
+
+      <div class="top-metrics">
+        <div class="metric-pill"><span class="m-val">72</span><span class="m-lbl">B300 GPU</span></div>
+        <div class="metric-pill"><span class="m-val">36</span><span class="m-lbl">Grace CPU</span></div>
+        <div class="metric-pill"><span class="m-val">20.7 TB</span><span class="m-lbl">HBM3e</span></div>
+        <div class="metric-pill"><span class="m-val">130 TB/s</span><span class="m-lbl">NVLink 5</span></div>
+        <div class="metric-pill accent"><span class="m-val">142 kW</span><span class="m-lbl">DLC 液冷</span></div>
+      </div>
+    </header>
+
+    <!-- Left Control Panel -->
+    <aside class="panel panel-left">
+      <div class="panel-section">
+        <div class="section-header">
+          <span class="section-title">爆炸视图控制 · EXPLODE</span>
+          <span class="explode-value" id="explode-pct">0%</span>
+        </div>
+        <input type="range" id="explode-slider" min="0" max="100" value="0" step="1" class="nv-slider" />
+        <div class="preset-row">
+          <button class="chip-btn active" data-explode="0">装配 0%</button>
+          <button class="chip-btn" data-explode="50">半展开 50%</button>
+          <button class="chip-btn" data-explode="100">全爆炸 100%</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-header">
+          <span class="section-title">可视化图层 · OVERLAYS</span>
+        </div>
+        <div class="toggle-grid">
+          <label class="toggle-item">
+            <input type="checkbox" id="toggle-xray" />
+            <span class="toggle-box"></span>
+            <span class="toggle-text">机架透视 X-Ray</span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="toggle-coolant" checked />
+            <span class="toggle-box"></span>
+            <span class="toggle-text">液冷流场模拟</span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="toggle-nvlink" checked />
+            <span class="toggle-box"></span>
+            <span class="toggle-text">NVLink 信号流</span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="toggle-callouts" checked />
+            <span class="toggle-box"></span>
+            <span class="toggle-text">3D 结构标注</span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="toggle-autorotate" />
+            <span class="toggle-box"></span>
+            <span class="toggle-text">自动巡展旋转</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel-section nav-section">
+        <div class="section-header">
+          <span class="section-title" id="left-list-title">48U 机柜架构层级</span>
+        </div>
+        <div class="hierarchy-list" id="hierarchy-list">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Inspector Panel -->
+    <aside class="panel panel-right" id="inspector-panel">
+      <div class="inspector-header">
+        <div>
+          <div class="insp-badge" id="insp-category">MGX 48U RACK</div>
+          <h2 id="insp-title">NVIDIA GB300 NVL72 整机柜</h2>
+          <p class="insp-subtitle" id="insp-subtitle">Exascale-Class 液冷 AI 超级计算机机柜</p>
+        </div>
+      </div>
+
+      <div class="inspector-body">
+        <div class="spec-grid" id="insp-specs">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="insp-desc" id="insp-desc">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="insp-subparts-wrap" id="insp-subparts-wrap">
+          <div class="section-title" style="margin-bottom: 8px;">点击高亮核心组件 · SUB-ASSEMBLIES</div>
+          <div class="subparts-list" id="insp-subparts"></div>
+        </div>
+      </div>
+
+      <div class="inspector-footer" id="insp-actions">
+        <!-- Dynamic CTA button -->
+      </div>
+    </aside>
+
+    <!-- Bottom Camera Toolbar -->
+    <footer class="bottom-bar">
+      <div class="cam-controls">
+        <button class="cam-btn" data-cam="front">正视图 Front</button>
+        <button class="cam-btn" data-cam="rear">背面铜缆 Rear Spine</button>
+        <button class="cam-btn active" data-cam="iso">轴测视角 3/4 Iso</button>
+        <button class="cam-btn" data-cam="side">侧面液冷 Side</button>
+        <button class="cam-btn" data-cam="top">俯视图 Top</button>
+        <span class="divider"></span>
+        <button class="cam-btn highlight" id="btn-reset-view">↺ 重置视角</button>
+      </div>
+      <div class="hint-text">
+        <span>左键旋转</span> · <span>右键平移</span> · <span>滚轮缩放</span> · <span>单击选中部件 / 双击进入细节爆炸图</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
