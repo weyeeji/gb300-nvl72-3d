@@ -547,7 +547,7 @@ export function renderTopologyWidget(containerEl, initialTab = 'tray') {
       <svg viewBox="0 0 980 465" class="topo-svg" xmlns="http://www.w3.org/2000/svg">
         <!-- LEFT SIDE: NVL4 (User's Reference Diagram) -->
         <rect x="16" y="16" width="460" height="404" rx="12" fill="rgba(15,23,36,0.75)" stroke="#64748b" stroke-width="1.5"/>
-        <text x="246" y="44" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800">GB200 / GB300 NVL4 (4卡直连型 · 你发的那张图)</text>
+        <text x="246" y="44" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800">GB200 / GB300 NVL4 (4卡全互连直连型)</text>
         <text x="246" y="64" text-anchor="middle" fill="#94a3b8" font-size="11">独立 4-GPU 封闭域 · 无 NVSwitch · PCB 硬桥全互连</text>
 
         <!-- CPU 1 <-> CPU 2 300GB/s -->
