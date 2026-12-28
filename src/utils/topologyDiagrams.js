@@ -48,7 +48,7 @@ export function renderTopologyWidget(containerEl, initialTab = 'tray') {
         <text x="110" y="156" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">NVIDIA Grace</text>
         <text x="110" y="176" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="800">CPU 1 (72核)</text>
         <text x="110" y="200" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-family="monospace">480 GB LPDDR5X</text>
-        <text x="110" y="218" text-anchor="middle" fill="#a855f7" font-size="11" font-family="monospace" font-weight="700">512 GB/s* ECC</text>
+        <text x="110" y="218" text-anchor="middle" fill="#a855f7" font-size="11" font-family="monospace" font-weight="700">384 GB/s 聚合ECC</text>
         <text x="110" y="236" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">TDP ~300 W</text>
 
         <!-- GRACE CPU 2 (Right) -->
@@ -56,7 +56,7 @@ export function renderTopologyWidget(containerEl, initialTab = 'tray') {
         <text x="870" y="156" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">NVIDIA Grace</text>
         <text x="870" y="176" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="800">CPU 2 (72核)</text>
         <text x="870" y="200" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-family="monospace">480 GB LPDDR5X</text>
-        <text x="870" y="218" text-anchor="middle" fill="#a855f7" font-size="11" font-family="monospace" font-weight="700">512 GB/s* ECC</text>
+        <text x="870" y="218" text-anchor="middle" fill="#a855f7" font-size="11" font-family="monospace" font-weight="700">384 GB/s 聚合ECC</text>
         <text x="870" y="236" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">TDP ~300 W</text>
 
         <!-- Grace 1 -> GPU 0 & GPU 1 (450 GB/s each = 900 GB/s total NVLink-C2C!) -->
@@ -69,7 +69,7 @@ export function renderTopologyWidget(containerEl, initialTab = 'tray') {
         <text x="239" y="241" text-anchor="middle" fill="#95e600" font-size="11.5" font-family="monospace" font-weight="800">450 GB/s*</text>
 
         <text x="239" y="182" text-anchor="middle" fill="#86efac" font-size="10" font-family="monospace">NVLink-C2C</text>
-        <text x="239" y="196" text-anchor="middle" fill="#86efac" font-size="10" font-family="monospace">合计 900 GB/s*</text>
+        <text x="239" y="196" text-anchor="middle" fill="#86efac" font-size="9.5" font-family="monospace">单CPU 450单/900双</text>
 
         <!-- Grace 2 -> GPU 2 & GPU 3 (450 GB/s each = 900 GB/s total NVLink-C2C!) -->
         <line x1="684" y1="128" x2="798" y2="150" stroke="#95e600" stroke-width="3" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
@@ -81,7 +81,7 @@ export function renderTopologyWidget(containerEl, initialTab = 'tray') {
         <text x="741" y="241" text-anchor="middle" fill="#95e600" font-size="11.5" font-family="monospace" font-weight="800">450 GB/s*</text>
 
         <text x="741" y="182" text-anchor="middle" fill="#86efac" font-size="10" font-family="monospace">NVLink-C2C</text>
-        <text x="741" y="196" text-anchor="middle" fill="#86efac" font-size="10" font-family="monospace">合计 900 GB/s*</text>
+        <text x="741" y="196" text-anchor="middle" fill="#86efac" font-size="9.5" font-family="monospace">单CPU 450单/900双</text>
 
         <!-- 4x B300 GPUs -->
         ${[
@@ -116,17 +116,17 @@ export function renderTopologyWidget(containerEl, initialTab = 'tray') {
         <line x1="110" y1="246" x2="110" y2="340" stroke="#38bdf8" stroke-width="2.5" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
         <rect x="28" y="340" width="196" height="72" rx="10" fill="#091d2e" stroke="#38bdf8" stroke-width="1.8"/>
         <text x="126" y="365" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">4× ConnectX-8 SuperNIC</text>
-        <text x="126" y="384" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-family="monospace" font-weight="800">800 Gb/s (100 GB/s) / GPU</text>
-        <text x="126" y="402" text-anchor="middle" fill="#94a3b8" font-size="10">单托盘 3.2 Tb/s 跨机柜出口</text>
+        <text x="126" y="384" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-family="monospace" font-weight="800">单向 800Gb/s (100GB/s)/卡</text>
+        <text x="126" y="402" text-anchor="middle" fill="#94a3b8" font-size="9.5">双向 200GB/s/卡 · 托盘 3.2单/6.4双 Tb/s</text>
 
         <!-- Bottom Right: BlueField-3 DPU & E1.S NVMe -->
         <line x1="870" y1="246" x2="870" y2="340" stroke="#a855f7" stroke-width="2.5" marker-start="url(#arr-purple)" marker-end="url(#arr-purple)"/>
         <rect x="756" y="340" width="196" height="72" rx="10" fill="#1d102b" stroke="#a855f7" stroke-width="1.8"/>
         <text x="854" y="365" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">BlueField-3 DPU + E1.S</text>
-        <text x="854" y="384" text-anchor="middle" fill="#c084fc" font-size="11.5" font-family="monospace" font-weight="800">400 Gb/s 存储/安全卸载</text>
-        <text x="854" y="402" text-anchor="middle" fill="#94a3b8" font-size="10">8× E1.S 热插拔 NVMe SSD</text>
+        <text x="854" y="384" text-anchor="middle" fill="#c084fc" font-size="10.5" font-family="monospace" font-weight="800">双口 400Gb/s 单向 (50GB/s/口)</text>
+        <text x="854" y="402" text-anchor="middle" fill="#94a3b8" font-size="9.5">双向 100GB/s/口 · 8× E1.S NVMe</text>
 
-        <text x="24" y="446" fill="#94a3b8" font-size="11" font-family="monospace">* 所有带星号带宽均为双向聚合带宽 (All bandwidth values are bidirectional).  注：NVL72 单卡 1,800 GB/s = 1.8 TB/s。</text>
+        <text x="24" y="446" fill="#94a3b8" font-size="10.5" font-family="monospace">* 带星号为双向带宽 (Bidirectional): 450GB/s* = 225单向; 1,800GB/s* = 900单向; 130TB/s* = 65单向; 10TB/s* = 5单向。</text>
       </svg>`;
     }
 
@@ -168,14 +168,14 @@ export function renderTopologyWidget(containerEl, initialTab = 'tray') {
         <text x="490" y="120" text-anchor="middle" fill="#38bdf8" font-size="11" font-family="monospace">Middle-of-Row · 1-Hop Rail-Optimized</text>
 
         <rect x="376" y="136" width="228" height="82" rx="8" fill="#0a2738" stroke="#00f5d4"/>
-        <text x="490" y="158" text-anchor="middle" fill="#00f5d4" font-size="12" font-weight="800">4× Quantum-X800 Q3400 (800G)</text>
-        <text x="490" y="177" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-family="monospace">Rail 0 · Rail 1 · Rail 2 · Rail 3</text>
-        <text x="490" y="196" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-family="monospace">双柜跨柜总带宽: 115.2 Tb/s*</text>
-        <text x="490" y="211" text-anchor="middle" fill="#94a3b8" font-size="9.5">SHARP v4 跨柜硬件归约加速</text>
+        <text x="490" y="156" text-anchor="middle" fill="#00f5d4" font-size="11.5" font-weight="800">1× Q3400 (144口) 或 2× Q3200</text>
+        <text x="490" y="174" text-anchor="middle" fill="#e2e8f0" font-size="10" font-family="monospace">72根Y型分支线 或 144根MPO光纤</text>
+        <text x="490" y="192" text-anchor="middle" fill="#7dd3fc" font-size="10" font-family="monospace">跨柜对传: 57.6单 / 115.2双 Tb/s</text>
+        <text x="490" y="209" text-anchor="middle" fill="#94a3b8" font-size="9.5">单向 7.2 TB/s · 双向 14.4 TB/s (免Spine)</text>
 
         <rect x="376" y="232" width="228" height="44" rx="8" fill="#1e1230" stroke="#a855f7"/>
         <text x="490" y="251" text-anchor="middle" fill="#d8b4fe" font-size="11.5" font-weight="700">2× Spectrum-X SN5600 存储交换</text>
-        <text x="490" y="268" text-anchor="middle" fill="#c084fc" font-size="10" font-family="monospace">36× BlueField-3 = 14.4 Tb/s 存储网</text>
+        <text x="490" y="268" text-anchor="middle" fill="#c084fc" font-size="9.5" font-family="monospace">72×400G = 28.8单/57.6双 Tb/s 存储网</text>
 
         <rect x="376" y="286" width="228" height="34" rx="7" fill="#142033" stroke="#38bdf8"/>
         <text x="490" y="307" text-anchor="middle" fill="#93c5fd" font-size="10.5" font-family="monospace">2× SN2201 OOB 带外管理汇聚</text>
@@ -198,18 +198,18 @@ export function renderTopologyWidget(containerEl, initialTab = 'tray') {
 
         <!-- Scale-Out 800G Optical Connections between Racks & Center Switch -->
         <line x1="278" y1="168" x2="358" y2="168" stroke="#00f5d4" stroke-width="3.5" marker-start="url(#c-cyan)" marker-end="url(#c-cyan)"/>
-        <text x="318" y="156" text-anchor="middle" fill="#00f5d4" font-size="11" font-family="monospace" font-weight="800">57.6 Tb/s</text>
-        <text x="318" y="185" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="monospace">72× 800G</text>
+        <text x="318" y="155" text-anchor="middle" fill="#00f5d4" font-size="10" font-family="monospace" font-weight="800">57.6单/115.2双</text>
+        <text x="318" y="185" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="monospace">72×800G (Tb/s)</text>
 
         <line x1="622" y1="168" x2="702" y2="168" stroke="#00f5d4" stroke-width="3.5" marker-start="url(#c-cyan)" marker-end="url(#c-cyan)"/>
-        <text x="662" y="156" text-anchor="middle" fill="#00f5d4" font-size="11" font-family="monospace" font-weight="800">57.6 Tb/s</text>
-        <text x="662" y="185" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="monospace">72× 800G</text>
+        <text x="662" y="155" text-anchor="middle" fill="#00f5d4" font-size="10" font-family="monospace" font-weight="800">57.6单/115.2双</text>
+        <text x="662" y="185" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="monospace">72×800G (Tb/s)</text>
 
         <!-- Storage Links -->
         <line x1="278" y1="254" x2="358" y2="254" stroke="#a855f7" stroke-width="2.5" marker-start="url(#c-purple)" marker-end="url(#c-purple)"/>
-        <text x="318" y="246" text-anchor="middle" fill="#c084fc" font-size="10" font-family="monospace" font-weight="700">7.2 Tb/s</text>
+        <text x="318" y="246" text-anchor="middle" fill="#c084fc" font-size="9.5" font-family="monospace" font-weight="700">14.4单 Tb/s</text>
         <line x1="622" y1="254" x2="702" y2="254" stroke="#a855f7" stroke-width="2.5" marker-start="url(#c-purple)" marker-end="url(#c-purple)"/>
-        <text x="662" y="246" text-anchor="middle" fill="#c084fc" font-size="10" font-family="monospace" font-weight="700">7.2 Tb/s</text>
+        <text x="662" y="246" text-anchor="middle" fill="#c084fc" font-size="9.5" font-family="monospace" font-weight="700">14.4单 Tb/s</text>
 
         <!-- Bottom Parallel In-Row CDU Liquid Cooling Pipes -->
         <rect x="30" y="366" width="920" height="66" rx="10" fill="#091522" stroke="#0284c7" stroke-width="1.8"/>

@@ -10,8 +10,8 @@ export const BANDWIDTH_LINKS = {
     {
       id: 'bw_rack_nvlink',
       title: 'GPU ↔ NVSwitch (柜内 Scale-Up)',
-      value: '130 TB/s',
-      sub: '1.8 TB/s/GPU · 5,184 根 NVLink 5 铜缆',
+      value: '130 TB/s 双向',
+      sub: '单向 65 TB/s · 单卡 900单/1800双 GB/s (5,184铜缆)',
       color: '#95e600',
       from: new THREE.Vector3(0.05, 1.80, -0.46),
       fromOff: new THREE.Vector3(0, 0.08, -0.68),
@@ -21,9 +21,9 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_rack_scaleout',
-      title: 'ConnectX-8 跨机柜出口 (Scale-Out)',
-      value: '57.6 Tb/s',
-      sub: '72× 800Gb/s OSFP · Quantum-X800 / Spectrum-X',
+      title: 'ConnectX-8 跨柜出口 (72× 800G)',
+      value: '57.6 Tb/s 单向',
+      sub: '单向 7.2 TB/s · 双向 115.2 Tb/s (14.4 TB/s)',
       color: '#38bdf8',
       from: new THREE.Vector3(0.14, 1.88, 0.54),
       fromOff: new THREE.Vector3(0, 0.08, 0.45),
@@ -33,9 +33,9 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_rack_hbm',
-      title: '整柜 HBM3e 聚合显存带宽',
-      value: '576 TB/s',
-      sub: '72× 8 TB/s · 20.7 TB HBM3e + 17.3 TB LPDDR5X',
+      title: '整柜 HBM3e + LPDDR5X 内存带宽',
+      value: '576 TB/s HBM3e',
+      sub: '72× 8 TB/s + 36× 384 GB/s (13.8 TB/s CPU内存)',
       color: '#00f5d4',
       from: new THREE.Vector3(-0.18, 1.88, 0.52),
       fromOff: new THREE.Vector3(0, 0.1, 0.48),
@@ -45,8 +45,8 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_rack_power',
-      title: '50V DC 直流母排供电链路',
-      value: '142 kW / 1400A',
+      title: '50V DC 直流母排 (上下分区各1400A)',
+      value: '142 kW / 2800A',
       sub: '8× 33kW 电源框 (峰值 155kW · 效率 >97.5%)',
       color: '#f59e0b',
       from: new THREE.Vector3(0, 2.15, -0.39),
@@ -73,8 +73,8 @@ export const BANDWIDTH_LINKS = {
     {
       id: 'bw_c_die2die',
       title: 'B300 双硅片直连 (Die ↔ Die)',
-      value: '10 TB/s',
-      sub: 'NV-HBI CoWoS-L 硅桥 · 统一单逻辑 GPU',
+      value: '10 TB/s 双向',
+      sub: '单向 5 TB/s · NV-HBI CoWoS-L 硅桥',
       color: '#facc15',
       from: new THREE.Vector3(0.28, 0.02, -0.46),
       fromOff: new THREE.Vector3(0, 0.08, 0),
@@ -85,7 +85,7 @@ export const BANDWIDTH_LINKS = {
     {
       id: 'bw_c_hbm',
       title: 'B300 ↔ 8× HBM3e 显存',
-      value: '8 TB/s',
+      value: '8 TB/s 聚合',
       sub: '288 GB 12-Hi HBM3e / GPU (托盘 32 TB/s)',
       color: '#00f5d4',
       from: new THREE.Vector3(0.35, 0.02, -0.04),
@@ -97,8 +97,8 @@ export const BANDWIDTH_LINKS = {
     {
       id: 'bw_c_c2c',
       title: 'Grace CPU 1 ↔ B300 GPU 0 / 1',
-      value: '450 GB/s × 2',
-      sub: 'NVLink-C2C 双向合计 900 GB/s (单卡 450 GB/s)',
+      value: '450 GB/s ×2 双向',
+      sub: '单卡 225单/450双 · 单CPU合计 450单/900双 GB/s',
       color: '#95e600',
       from: new THREE.Vector3(-0.345, 0.03, 0.36),
       fromOff: new THREE.Vector3(0, 0.08, 0.06),
@@ -109,8 +109,8 @@ export const BANDWIDTH_LINKS = {
     {
       id: 'bw_c_cpu2cpu',
       title: 'Grace CPU 1 ↔ Grace CPU 2',
-      value: '双 CPU 一致性域',
-      sub: '900 GB/s C2C × 2 · NVL4 直连型为 300 GB/s',
+      value: '统一内存一致性域',
+      sub: 'NVL72 经 NVLink 域寻址 (NVL4 直连型为 300 GB/s 双)',
       color: '#38bdf8',
       from: new THREE.Vector3(-0.345, 0.03, 0.36),
       fromOff: new THREE.Vector3(0, 0.08, 0.06),
@@ -120,9 +120,9 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_c_lpddr',
-      title: 'Grace CPU ↔ LPDDR5X ECC',
-      value: '512 GB/s',
-      sub: '480 GB / CPU (托盘 960 GB ECC 内存)',
+      title: 'Grace CPU ↔ 480GB LPDDR5X',
+      value: '384 GB/s 聚合',
+      sub: '480GB高密版 384GB/s (120/240GB版 512GB/s)',
       color: '#a855f7',
       from: new THREE.Vector3(0.345, 0.03, 0.36),
       fromOff: new THREE.Vector3(0, 0.08, 0.06),
@@ -133,8 +133,8 @@ export const BANDWIDTH_LINKS = {
     {
       id: 'bw_c_nvlink5',
       title: 'B300 ↔ NVSwitch 5 交换背板',
-      value: '1,800 GB/s / GPU',
-      sub: '1.8 TB/s* 双向 · 单托盘 4 卡合计 7.2 TB/s*',
+      value: '1,800 GB/s 双向',
+      sub: '单向 900 GB/s · 托盘4卡 3.6单/7.2双 TB/s',
       color: '#f97316',
       from: new THREE.Vector3(-0.345, 0.03, -0.46),
       fromOff: new THREE.Vector3(0, 0.08, 0),
@@ -144,9 +144,9 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_c_cx8',
-      title: 'B300 ↔ ConnectX-8 跨机网络',
-      value: '800 Gb/s / GPU',
-      sub: '托盘 3.2 Tb/s · PCIe Gen6 x16 + OSFP',
+      title: 'B300 ↔ ConnectX-8 跨机口',
+      value: '800 Gb/s 单向',
+      sub: '单向 100 GB/s · 双向 1.6 Tb/s (200 GB/s)',
       color: '#38bdf8',
       from: new THREE.Vector3(0.345, 0.03, 0.36),
       fromOff: new THREE.Vector3(0, 0.08, 0.06),
@@ -156,9 +156,9 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_c_bf3',
-      title: 'BlueField-3 DPU 存储/管理卸载',
-      value: '400 Gb/s',
-      sub: '对接前端 8× E1.S NVMe + Spectrum-X 存储网',
+      title: 'BlueField-3 DPU (双口 400G)',
+      value: '400 Gb/s×2 单向',
+      sub: '单口 50单/100双 GB/s · 对接存储与前端网',
       color: '#ec4899',
       from: new THREE.Vector3(0, 0.02, 0.78),
       fromOff: new THREE.Vector3(0, -0.08, 0.56),
@@ -171,9 +171,9 @@ export const BANDWIDTH_LINKS = {
   dual: [
     {
       id: 'bw_d_scaleout',
-      title: '跨机柜计算网 (Rack #1 ↔ Q3400 ↔ Rack #2)',
-      value: '115.2 Tb/s',
-      sub: '144× 800Gb/s · 4-Rail 轨道优化 · 1-Hop AllReduce',
+      title: '跨机柜计算网 (柜1 ↔ Q3400/Q3200 ↔ 柜2)',
+      value: '57.6单 / 115.2双 Tb/s',
+      sub: '72根Y型线或144根MPO (单向7.2TB/s · 双向14.4TB/s)',
       color: '#00f5d4',
       from: new THREE.Vector3(-1.32, 2.68, 0.45),
       fromOff: new THREE.Vector3(0, 0.46, 0.22),
@@ -184,8 +184,8 @@ export const BANDWIDTH_LINKS = {
     {
       id: 'bw_d_r1_nvlink',
       title: '机柜 #1 内部 GPU ↔ GPU (Scale-Up)',
-      value: '130 TB/s',
-      sub: '72× B300 铜缆域 #1 · 1.8 TB/s/GPU',
+      value: '130 TB/s 双向',
+      sub: '单向 65 TB/s · 单卡 900单/1800双 GB/s',
       color: '#95e600',
       from: new THREE.Vector3(-1.38, 1.95, 0.55),
       fromOff: new THREE.Vector3(-0.38, 0, 0),
@@ -196,8 +196,8 @@ export const BANDWIDTH_LINKS = {
     {
       id: 'bw_d_r2_nvlink',
       title: '机柜 #2 内部 GPU ↔ GPU (Scale-Up)',
-      value: '130 TB/s',
-      sub: '72× B300 铜缆域 #2 · 1.8 TB/s/GPU',
+      value: '130 TB/s 双向',
+      sub: '单向 65 TB/s · 单卡 900单/1800双 GB/s',
       color: '#95e600',
       from: new THREE.Vector3(1.38, 1.95, 0.55),
       fromOff: new THREE.Vector3(0.38, 0, 0),
@@ -208,8 +208,8 @@ export const BANDWIDTH_LINKS = {
     {
       id: 'bw_d_storage',
       title: 'BlueField-3 ↔ Spectrum-X 存储网',
-      value: '14.4 Tb/s',
-      sub: '36× 400Gb/s · 高速 Checkpoint 读写',
+      value: '28.8 Tb/s 单向',
+      sub: '72× 400Gb/s (双柜36双口DPU · 单柜14.4Tb/s单向)',
       color: '#a855f7',
       from: new THREE.Vector3(-1.18, 1.32, 0.55),
       fromOff: new THREE.Vector3(0, 0.28, 0.36),
@@ -388,8 +388,8 @@ export const ENCYCLOPEDIA_DATA = {
           ['核心规模', '72 核 Armv9 Neoverse V2 / CPU (整柜 2,592 核)'],
           ['片上缓存', '117 MB 共享 L3 缓存 + 每核 1 MB L2'],
           ['板载内存', '480 GB LPDDR5X ECC / CPU (整柜 17.3 TB)'],
-          ['CPU 内存带宽', '512 GB/s / CPU (整柜聚合 ~14–18 TB/s)'],
-          ['CPU ↔ GPU 总线', '900 GB/s NVLink-C2C 一致性互联 (7× PCIe 5)'],
+          ['CPU 内存带宽', '384 GB/s (480GB高密版; 120/240GB版 512 GB/s · 整柜 ~13.8 TB/s)'],
+          ['CPU ↔ GPU 总线', '单CPU 900 GB/s 双向 (450单向) · 每GPU 450双/225单 GB/s'],
           ['单颗功耗', '~300 W TDP (与 B300 同回路直接液冷)'],
           ['核心作用', '零拷贝主机内存池扩展、数据预处理与任务调度']
         ]
@@ -408,16 +408,16 @@ export const ENCYCLOPEDIA_DATA = {
   },
 
   bandwidth: {
-    intro: 'AI 算力的真正瓶颈往往不是 FLOPS，而是数据搬运带宽。GB300 NVL72 构建了从芯片内部 10 TB/s 到跨机柜 115.2 Tb/s 的 7 级金字塔高速互联体系（开启左侧「互联带宽图谱」开关可在 3D 模型上直观看到每一跳连线）。',
+    intro: 'AI 算力的核心瓶颈在于数据搬运。以下严格区分【单向 (Unidirectional) / 双向 (Bidirectional)】以及【字节 B/s / 比特 b/s (1 Byte = 8 bits)】，完整核对 GB300 NVL72 从芯片内部到跨机柜的 8 级互联带宽：',
     bars: [
-      { label: '单柜 NVLink 5 聚合交换域 (72 GPU 全互连)', val: '130 TB/s', pct: 100, color: '#95e600', proto: '18× NVSwitch 5 · 5,184 根无源铜缆' },
-      { label: 'B300 双硅片内部桥接 (Die A ↔ Die B)', val: '10 TB/s', pct: 86, color: '#facc15', proto: 'NV-HBI CoWoS-L 硅中介层直连' },
-      { label: 'B300 GPU ↔ 8× HBM3e 显存带宽 (单卡)', val: '8 TB/s', pct: 78, color: '#00f5d4', proto: '288 GB 12-Hi HBM3e · 整柜 576 TB/s' },
-      { label: '单 GPU ↔ NVLink 5 交换网 (单卡双向)', val: '1.8 TB/s', pct: 58, color: '#f97316', proto: '18× 200G PAM4 · 单托盘 7.2 TB/s' },
-      { label: 'Grace CPU ↔ B300 GPU 一致性总线', val: '900 GB/s', pct: 46, color: '#76b900', proto: 'NVLink-C2C · 统一虚拟内存寻址' },
-      { label: 'Grace CPU ↔ LPDDR5X ECC 内存 (单颗)', val: '512 GB/s', pct: 36, color: '#a855f7', proto: '480 GB ECC / CPU · 整柜 17.3 TB' },
-      { label: '单 GPU 跨机柜横向扩展 (ConnectX-8)', val: '800 Gb/s (100 GB/s)', pct: 26, color: '#38bdf8', proto: '单柜 57.6 Tb/s · 双柜 115.2 Tb/s (4-Rail)' },
-      { label: '单托盘存储与安全卸载 (BlueField-3 DPU)', val: '400 Gb/s (50 GB/s)', pct: 18, color: '#ec4899', proto: '单柜 7.2 Tb/s · 双柜 14.4 Tb/s Spectrum-X' }
+      { label: '整柜 NVLink 5 聚合交换域 (72 GPU)', val: '单向 65 TB/s · 双向 130 TB/s', pct: 100, color: '#95e600', proto: '精确值 64.8单 / 129.6双 TB/s · 18× NVSwitch 5 · 5,184 根无源铜缆' },
+      { label: 'B300 双硅片桥接 (Die A ↔ Die B)', val: '单向 5 TB/s · 双向 10 TB/s', pct: 86, color: '#facc15', proto: 'NV-HBI CoWoS-L 硅中介层直连 · 统一单逻辑 GPU' },
+      { label: 'B300 GPU ↔ 8× HBM3e 显存 (单卡)', val: '8 TB/s 聚合总线', pct: 78, color: '#00f5d4', proto: '288 GB 12-Hi HBM3e · 整柜 72 卡合计 576 TB/s (20.7 TB)' },
+      { label: '单 GPU ↔ NVLink 5 交换网 (18 链路)', val: '单向 900 GB/s · 双向 1,800 GB/s', pct: 58, color: '#f97316', proto: '单链路 50单/100双 GB/s · 1U 托盘 4 卡合计 3.6单 / 7.2双 TB/s' },
+      { label: 'Grace CPU ↔ 2× B300 (NVLink-C2C)', val: '单CPU 450单 / 900双 GB/s', pct: 46, color: '#76b900', proto: '均分到单卡 GPU 为 225 GB/s 单向 / 450 GB/s 双向' },
+      { label: 'Grace CPU ↔ 480GB LPDDR5X ECC', val: '384 GB/s 聚合总线', pct: 36, color: '#a855f7', proto: '480GB 高密版 384 GB/s (整柜 36 CPU 合计 13.8 TB/s); 120/240GB 版为 512 GB/s' },
+      { label: '单 GPU 跨机柜 ConnectX-8 (800G OSFP)', val: '单向 100 GB/s · 双向 200 GB/s', pct: 26, color: '#38bdf8', proto: '800 Gb/s 单向 = 1.6 Tb/s 双向 · 单柜 72口 = 57.6单/115.2双 Tb/s (7.2单/14.4双 TB/s)' },
+      { label: '单口 BlueField-3 DPU 存储/前端 (400G)', val: '单向 50 GB/s · 双向 100 GB/s', pct: 18, color: '#ec4899', proto: '400 Gb/s 单向 = 800 Gb/s 双向 · 双柜 72口 = 28.8 Tb/s 单向 (3.6 TB/s 单向)' }
     ]
   },
 
@@ -433,7 +433,7 @@ export const ENCYCLOPEDIA_DATA = {
       { k: '整柜标称功耗', v: '132 – 142 kW', sub: '双柜约 284 kW' },
       { k: '瞬态峰值 (EDPp)', v: '~155 kW', sub: '建议母线预留 192 kW' },
       { k: '电源框配置', v: '8× 1U 33 kW', sub: '48× 5.5 kW 钛金 PSU (共 264 kW 冗余)' },
-      { k: '柜内直流母排', v: '50V–51V DC · 1400A', sub: '单根垂直镀银铜母排盲插供电' },
+      { k: '柜内直流母排', v: '50V DC · 上下各 1400A', sub: '双区合共 2,800A (140 kW) 盲插铜母排' },
       { k: 'AC-DC 转换效率', v: '> 97.5%', sub: '80PLUS Titanium 415V 三相输入' },
       { k: '超级电容 / BBU 削峰', v: '~65 J / GPU', sub: '毫秒级补能，削减 ~30% 电网突发尖峰' }
     ],

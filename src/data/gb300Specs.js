@@ -100,11 +100,11 @@ export const COMPONENT_SPECS = {
     subtitle: '72× Blackwell Ultra GPU + 36× Grace CPU 机柜级 AI 超算',
     specs: [
       { k: '整柜尺寸 / 满配重', v: '2495×600×1068mm · 1.58t' },
-      { k: 'FP4 峰值算力', v: '1.44 ExaFLOPS (稀疏)' },
-      { k: 'FP8 / BF16 算力', v: '720 / 360 PFLOPS (稀疏)' },
+      { k: 'FP4 峰值算力', v: '1.08稠 / 1.44稀 EF' },
+      { k: 'FP8 / BF16 算力', v: '360/720 · 180/360 PF' },
       { k: '统一高速内存', v: '20.7TB HBM3e + 17.3TB' },
-      { k: '柜内 / 跨柜带宽', v: '130 TB/s · 57.6 Tb/s' },
-      { k: '整柜功耗 / 液冷', v: '142 kW (90% DLC 液冷)' }
+      { k: '柜内 NVLink 5', v: '65单 / 130双 TB/s' },
+      { k: '跨柜出口 / 功耗', v: '57.6单 Tb/s · 142 kW' }
     ],
     desc: 'NVIDIA GB300 NVL72 基于 48U MGX / ORv3 架构打造，将 18 个 1U 计算托盘（上 10 + 下 8）与中央 9 个 1U NVLink 5 交换托盘通过背部无源铜缆背板盒融合为单个巨型 GPU 域。约 90% 热量通过微通道铜冷板与红蓝盲插液冷分水器直接带走。点击机柜任意部件可高亮并进入精细爆炸图。',
     actionLabel: '☍ 查看双机柜 144-GPU 互联拓扑',
@@ -122,16 +122,16 @@ export const COMPONENT_SPECS = {
   dual_rack_overview: {
     category: 'SUPERPOD MINI-POD · 144× B300 GPU',
     title: '双 GB300 NVL72 机柜互联架构',
-    subtitle: '机柜内 NVLink 铜缆 (Scale-Up) + 机柜间 800G 光纤轨道互联 (Scale-Out)',
+    subtitle: '柜内 NVLink 5 铜缆 (130 TB/s 双向) + 跨柜 800G 光纤 (144口 · 72根Y线或144根MPO)',
     specs: [
-      { k: '双柜算力规模', v: '144× B300 + 72× Grace' },
-      { k: '总 HBM3e 显存', v: '41.4 TB 统一高速显存' },
-      { k: '跨柜计算网络', v: '144× 800Gb/s (115.2 Tb/s)' },
-      { k: '核心交换机', v: '4× Quantum-X800 Q3400' },
-      { k: '液冷并联架构', v: 'In-Row CDU (600kW+ 并联)' },
-      { k: '双柜总功耗', v: '~284 kW (A+B 415V 母线)' }
+      { k: '双柜算力规模', v: '144× B300 · 2.88 EF FP4' },
+      { k: '统一高速内存', v: '41.4TB HBM3e + 34.6TB' },
+      { k: '跨柜计算带宽', v: '57.6单 / 115.2双 Tb/s' },
+      { k: '计算网交换机', v: '1× Q3400 或 2× Q3200' },
+      { k: '实际插线数 (计算)', v: '72根Y型线 / 144根MPO' },
+      { k: '液冷与双柜功耗', v: '~255kW 并联 · 284 kW' }
     ],
-    desc: '两台 GB300 NVL72 不能直接拉 NVLink 铜缆相连（NVLink 5 仅限单柜 72 GPU 域内）。跨机柜通过四大物理链路协同：① 计算网络：每台机柜前部 72 个 ConnectX-8 800G OSFP 光口经顶部光纤桥架按 4 条 Rail 轨道直连中央 Quantum-X800 Q3400 交换机；② 存储与管理：BlueField-3 DPU 接入 Spectrum-X 存储网，顶部 SN2201 接入带外管理；③ 液冷系统：通过旁侧 In-Row CDU 红蓝主干管「并联」供回液（绝不串联，确保两柜进液温差一致）；④ 供电系统：顶部双路 A+B 415V 三相封闭母线槽独立下电。',
+    desc: '两台 GB300 NVL72 共有 144 个 800Gb/s ConnectX-8 口，单层叶交换机即可无阻塞打通（不需要 Spine）：极简方案仅需 1 台 4U Q3400（72 个双口 1.6T 笼子 = 144 口），若做 4 轨道物理隔离则用 2 台 2U Q3200（4×36口）或预留 4 台 Q3400 供未来扩容。物理线缆为 72 根 1拖2 Y型线或 144 根单口 MPO 光纤（绝非 288 根网线）。跨柜有效对传带宽为单向 57.6 Tb/s (7.2 TB/s) / 双向 115.2 Tb/s (14.4 TB/s)。',
     actionLabel: '← 返回单台 48U 机柜视图',
     actionMode: 'rack',
     subparts: [
@@ -295,15 +295,15 @@ export const COMPONENT_SPECS = {
 
   dc_busbar: {
     category: '50V DC POWER DISTRIBUTION',
-    title: '1400A 垂直中心直流铜母排',
-    subtitle: '无电缆高效率 50V DC 整机柜垂直配电干线',
+    title: '50V DC 上下分区直流铜母排 (各 1400A)',
+    subtitle: '上下两区合共 2,800A (140 kW) 无电缆盲插配电干线',
     specs: [
-      { k: '额定电流', v: '1,400 A 连续承载' },
-      { k: '工作电压', v: '50V – 51V DC' },
+      { k: '额定承载电流', v: '上区 1400A + 下区 1400A' },
+      { k: '总直流输出', v: '2,800 A @ 50V = 140 kW' },
       { k: '材质工艺', v: '高纯镀银/镀镍电解紫铜排' },
       { k: '连接方式', v: '全托盘背部盲插大电流夹片' }
     ],
-    desc: '贯通整个 48U 机柜背部正中央的 1400A 重型直流铜母排，连接上下 8 个 33 kW 电源框、BBU 电容框与全部 27 个计算/交换托盘，免除所有传统 AC 电源线束。',
+    desc: '贯通 48U 机柜背部正中央的重型 50V 直流铜母排，配合上下各 4 个 33 kW 电源框采用上下双区 1400A 配电结构（合共 2,800A 支撑 140+ kW），免除所有传统 AC 电源线束。',
     actionLabel: '⚡ 打开电源与母排爆炸图',
     actionMode: 'power',
     subparts: []
@@ -320,9 +320,9 @@ export const SUBPART_SPECS = {
       { k: '单卡显存 / 带宽', v: '288 GB HBM3e · 8 TB/s' },
       { k: 'FP4 算力 (稠/稀)', v: '15 / 20 PFLOPS' },
       { k: 'FP8 / BF16 算力', v: '5/10 PF · 2.5/5 PF' },
-      { k: '双硅片 NV-HBI', v: '10 TB/s (2,080亿晶体管)' },
-      { k: 'NVLink 5 / 跨机', v: '1.8 TB/s · 800 Gb/s' },
-      { k: '单卡 TDP / 流量', v: '1,400 W · ~1.7 LPM 液冷' }
+      { k: '双硅片 NV-HBI', v: '5单 / 10双 TB/s' },
+      { k: 'NVLink 5 带宽', v: '900单 / 1800双 GB/s' },
+      { k: '单卡 TDP / 流量', v: '1,400 W · ~1.7 LPM' }
     ],
     desc: 'B300 (Blackwell Ultra) 是 GB300 NVL72 的绝对核心：采用台积电 4NP 工艺制造的两颗极限光罩尺寸硅片通过 10 TB/s NV-HBI 硅桥无缝合二为一，周围排布 8 颗 12 层堆叠 HBM3e 显存达到惊人的 288 GB 单卡容量，专攻万亿参数推理与长上下文 AI 工厂。'
   },
@@ -333,8 +333,8 @@ export const SUBPART_SPECS = {
     specs: [
       { k: 'CPU 核心 / 缓存', v: '72核 Neoverse V2 · 117MB L3' },
       { k: '板载内存容量', v: '480 GB LPDDR5X ECC' },
-      { k: 'CPU 内存带宽', v: '512 GB/s (整柜 17.3TB)' },
-      { k: 'CPU ↔ GPU 互联', v: '900 GB/s NVLink-C2C' },
+      { k: '内存带宽 (480GB)', v: '384 GB/s (整柜 13.8 TB/s)' },
+      { k: 'NVLink-C2C (单CPU)', v: '450单 / 900双 GB/s' },
       { k: '单颗 TDP / 流量', v: '~300 W · ~0.7 LPM 液冷' },
       { k: '整柜 CPU 总核数', v: '36× Grace = 2,592 核' }
     ],
