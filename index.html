@@ -96,9 +96,21 @@
             <span class="toggle-box"></span>
             <span class="toggle-text">⚡ 互联带宽图谱 <em class="tag-new">BW</em></span>
           </label>
-          <button class="topo-quick-btn" data-open-specs="bandwidth" title="打开类似官方框图的 2D 互联带宽拓扑原理图">
-            🗺️ 查看 2D 互联带宽原理图
-          </button>
+          <div class="bw-filter-bar" id="bw-filter-bar">
+            <button class="bw-fbtn active" data-bw-filter="all">全部</button>
+            <button class="bw-fbtn" data-bw-filter="nvlink">NVLink</button>
+            <button class="bw-fbtn" data-bw-filter="network">CX-8/PCIe</button>
+            <button class="bw-fbtn" data-bw-filter="memory">内存/C2C</button>
+            <button class="bw-fbtn" data-bw-filter="power">供电/液冷</button>
+          </div>
+          <div class="quick-doc-row">
+            <button class="topo-quick-btn" data-open-specs="bandwidth" title="打开 5 套交互式 2D 矢量拓扑原理图与数据流动画">
+              🗺️ 2D 拓扑 &amp; 数据流
+            </button>
+            <button class="topo-quick-btn accent-purple" data-open-specs="protocols" title="深入查看 ConnectX-8、PCIe Gen6、NVLink 5 协议与 B300 引擎">
+              🔌 CX-8 / PCIe 6
+            </button>
+          </div>
           <label class="toggle-item">
             <input type="checkbox" id="toggle-xray" />
             <span class="toggle-box"></span>

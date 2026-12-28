@@ -9,6 +9,7 @@ export const BANDWIDTH_LINKS = {
   rack: [
     {
       id: 'bw_rack_nvlink',
+      group: 'nvlink',
       title: 'GPU ↔ NVSwitch (柜内 Scale-Up)',
       value: '130 TB/s 双向',
       sub: '单向 65 TB/s · 单卡 900单/1800双 GB/s (5,184铜缆)',
@@ -21,6 +22,7 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_rack_scaleout',
+      group: 'network',
       title: 'ConnectX-8 跨柜出口 (72× 800G)',
       value: '57.6 Tb/s 单向',
       sub: '单向 7.2 TB/s · 双向 115.2 Tb/s (14.4 TB/s)',
@@ -33,6 +35,7 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_rack_hbm',
+      group: 'memory',
       title: '整柜 HBM3e + LPDDR5X 内存带宽',
       value: '576 TB/s HBM3e',
       sub: '72× 8 TB/s + 36× 384 GB/s (13.8 TB/s CPU内存)',
@@ -45,6 +48,7 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_rack_power',
+      group: 'power',
       title: '50V DC 直流母排 (上下分区各1400A)',
       value: '142 kW / 2800A',
       sub: '8× 33kW 电源框 (峰值 155kW · 效率 >97.5%)',
@@ -57,6 +61,7 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_rack_cooling',
+      group: 'power',
       title: '红蓝液冷分水器换热回路',
       value: '~128 kW DLC',
       sub: '90% 液冷 · 25–45°C 进液 · 59–177 LPM 流量',
@@ -72,6 +77,7 @@ export const BANDWIDTH_LINKS = {
   compute: [
     {
       id: 'bw_c_die2die',
+      group: 'nvlink',
       title: 'B300 双硅片直连 (Die ↔ Die)',
       value: '10 TB/s 双向',
       sub: '单向 5 TB/s · NV-HBI CoWoS-L 硅桥',
@@ -84,6 +90,7 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_c_hbm',
+      group: 'memory',
       title: 'B300 ↔ 8× HBM3e 显存',
       value: '8 TB/s 聚合',
       sub: '288 GB 12-Hi HBM3e / GPU (托盘 32 TB/s)',
@@ -96,6 +103,7 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_c_c2c',
+      group: 'memory',
       title: 'Grace CPU 1 ↔ B300 GPU 0 / 1',
       value: '450 GB/s ×2 双向',
       sub: '单卡 225单/450双 · 单CPU合计 450单/900双 GB/s',
@@ -108,6 +116,7 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_c_cpu2cpu',
+      group: 'memory',
       title: 'Grace CPU 1 ↔ Grace CPU 2',
       value: '统一内存一致性域',
       sub: 'NVL72 经 NVLink 域寻址 (NVL4 直连型为 300 GB/s 双)',
@@ -120,6 +129,7 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_c_lpddr',
+      group: 'memory',
       title: 'Grace CPU ↔ 480GB LPDDR5X',
       value: '384 GB/s 聚合',
       sub: '480GB高密版 384GB/s (120/240GB版 512GB/s)',
@@ -132,6 +142,7 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_c_nvlink5',
+      group: 'nvlink',
       title: 'B300 ↔ NVSwitch 5 交换背板',
       value: '1,800 GB/s 双向',
       sub: '单向 900 GB/s · 托盘4卡 3.6单/7.2双 TB/s',
@@ -144,9 +155,10 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_c_cx8',
-      title: 'B300 ↔ ConnectX-8 跨机口',
-      value: '800 Gb/s 单向',
-      sub: '单向 100 GB/s · 双向 1.6 Tb/s (200 GB/s)',
+      group: 'network',
+      title: 'B300 ↔ CX-8 (PCIe Gen6 x16 + 800G)',
+      value: 'PCIe6 256双 · 800G单',
+      sub: '内置48-lane PCIe6交换 · GPUDirect RDMA/GDS',
       color: '#38bdf8',
       from: new THREE.Vector3(0.345, 0.03, 0.36),
       fromOff: new THREE.Vector3(0, 0.08, 0.06),
@@ -156,6 +168,7 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_c_bf3',
+      group: 'network',
       title: 'BlueField-3 DPU (双口 400G)',
       value: '400 Gb/s×2 单向',
       sub: '单口 50单/100双 GB/s · 对接存储与前端网',
@@ -171,6 +184,7 @@ export const BANDWIDTH_LINKS = {
   dual: [
     {
       id: 'bw_d_scaleout',
+      group: 'network',
       title: '跨机柜计算网 (柜1 ↔ Q3400/Q3200 ↔ 柜2)',
       value: '57.6单 / 115.2双 Tb/s',
       sub: '72根Y型线或144根MPO (单向7.2TB/s · 双向14.4TB/s)',
@@ -183,6 +197,7 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_d_r1_nvlink',
+      group: 'nvlink',
       title: '机柜 #1 内部 GPU ↔ GPU (Scale-Up)',
       value: '130 TB/s 双向',
       sub: '单向 65 TB/s · 单卡 900单/1800双 GB/s',
@@ -195,6 +210,7 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_d_r2_nvlink',
+      group: 'nvlink',
       title: '机柜 #2 内部 GPU ↔ GPU (Scale-Up)',
       value: '130 TB/s 双向',
       sub: '单向 65 TB/s · 单卡 900单/1800双 GB/s',
@@ -207,6 +223,7 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_d_storage',
+      group: 'network',
       title: 'BlueField-3 ↔ Spectrum-X 存储网',
       value: '28.8 Tb/s 单向',
       sub: '72× 400Gb/s (双柜36双口DPU · 单柜14.4Tb/s单向)',
@@ -219,6 +236,7 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_d_cdu',
+      group: 'power',
       title: 'In-Row CDU 液冷并联干管',
       value: '~255 kW DLC',
       sub: '600kW+ CDU · 双柜并联 (120–350 LPM)',
@@ -231,6 +249,7 @@ export const BANDWIDTH_LINKS = {
     },
     {
       id: 'bw_d_power',
+      group: 'power',
       title: '顶部 A+B 双路 415V 母线槽',
       value: '284 kW (峰 310kW)',
       sub: '双柜独立插接箱下电 · 415V 3-Phase',
@@ -335,7 +354,8 @@ export const BANDWIDTH_LINKS = {
 export const ENCYCLOPEDIA_TABS = [
   { id: 'compute', label: '⚡ 算力与 AI 性能' },
   { id: 'silicon', label: '❖ B300 & Grace 芯片' },
-  { id: 'bandwidth', label: '⇄ 全域互联带宽' },
+  { id: 'bandwidth', label: '⇄ 互联带宽 & 拓扑图' },
+  { id: 'protocols', label: '🔌 CX-8 / PCIe 6 / NVLink 5' },
   { id: 'power', label: '🔋 供电与能耗拆解' },
   { id: 'thermal', label: '❄ 液冷与散热工程' },
   { id: 'compare', label: '⚖ GB200 vs GB300' },
@@ -501,6 +521,53 @@ export const ENCYCLOPEDIA_DATA = {
       { name: 'TensorRT-LLM & FP4', role: 'Blackwell Ultra 推理引擎', desc: '原生调用 B300 增强型 FP4 微张量缩放与 2× Attention 硬件加速，将 671B–万亿级 MoE 模型常驻 20.7 TB HBM3e 内极速推理。' },
       { name: 'NCCL + SHARP v4', role: '集合通信与网内计算', desc: '柜内通过 NVLink 5 18 颗 NVSwitch、跨柜通过 Quantum-X800 Q3400 直接在交换芯片内部完成 AllReduce 归约，大幅降低通信延迟。' },
       { name: 'NVIDIA Mission Control', role: '液冷机柜自动化运维中枢', desc: '统一监控 18× BMC、8× 电源框、超级电容与 CDU 液冷压力/温度/漏液传感，支持节点异常自动隔离与大模型训练断点无感自愈恢复。' }
+    ]
+  },
+
+  protocols: {
+    intro: '深入剖析 GB300 NVL72 最容易被忽略却决定整机上限的三大底层硬核技术：行业首颗内置 48-lane PCIe Gen6 交换机的 ConnectX-8 SuperNIC、6 大高速总线/协议物理层对比，以及 Blackwell Ultra B300 芯片内部 4 大专用硬件加速引擎。',
+    cx8Highlights: [
+      { k: '内置 PCIe Gen6 交换', v: '48 Lanes (64 GT/s)', sub: '业界首创！省去主板独立 PCIe 交换芯片 (PEX)' },
+      { k: '单卡 PCIe Gen6 x16', v: '128单 / 256双 GB/s', sub: '2× PCIe Gen5 · PAM4 + FLIT 256B 编码' },
+      { k: '网络线速与双协议', v: '800 Gb/s 单向', sub: '1.6 Tb/s 双向 · Quantum-X800 IB / Spectrum-X' },
+      { k: '零 CPU 旁路直通', v: 'GPUDirect RDMA + GDS', sub: '网卡/NVMe 直写 B300 HBM3e，彻底绕过 CPU' }
+    ],
+    protocolHeaders: ['互联协议', '调制与编码', '单通道速率', '典型链路带宽 (单向 / 双向)', '缓存一致性', '在 GB300 中的角色'],
+    protocolRows: [
+      ['NV-HBI 硅桥', 'CoWoS-L 封装内互连', '超密并行微凸块', '5 TB/s 单向 / 10 TB/s 双向', '完全一致', 'B300 双满光罩硅片合二为一'],
+      ['NVLink 5 (×18)', '200G PAM4 + 轻量 FEC', '200 Gbps / 差分对', '900 GB/s 单向 / 1,800 GB/s 双向', '支持统一寻址', '72 GPU 柜内无阻塞铜缆 Scale-Up'],
+      ['NVLink-C2C', '低功耗高密片间互连', '40 Gbps / 线', '单CPU 450单 / 900双 GB/s (每卡225单/450双)', '完全硬件一致', 'Grace CPU ↔ B300 GPU 共享内存池'],
+      ['PCIe Gen6 x16', 'PAM4 + FLIT 256B + FEC', '64 GT/s / Lane', '128 GB/s 单向 / 256 GB/s 双向', 'DMA / ATS', 'B300 ↔ CX-8 交换机 ↔ Grace 主机总线'],
+      ['PCIe Gen5 x4', 'NRZ + 128b/130b', '32 GT/s / Lane', '16 GB/s 单向 / 32 GB/s 双向', 'DMA / GDS', '前端 8× E1.S NVMe SSD 接入 CX-8'],
+      ['800G XDR IB / RoCE', '4× 200G PAM4 (OSFP)', '200 Gbps / 通道', '100 GB/s 单向 / 200 GB/s 双向', 'RDMA 零拷贝', 'ConnectX-8 跨机柜 1-Hop Scale-Out']
+    ],
+    cx8Details: [
+      {
+        badge: 'CONNECTX-8 SUPERNIC ARCHITECTURE',
+        title: '为什么 ConnectX-8 内置 PCIe Gen6 交换机是革命性设计？',
+        items: [
+          ['消除外置 PCIe Switch', '传统 AI 服务器需额外贴装高功耗 Broadcom PCIe 交换芯片；CX-8 单芯片集成 48 条 PCIe Gen6 通道，直接充当 B300 GPU、Grace CPU 与本地 E1.S NVMe SSD 之间的高速枢纽'],
+          ['GPUDirect RDMA 线速直通', '跨机柜 AllReduce 梯度数据经 800G OSFP 进入 CX-8 后，直接沿 PCIe Gen6 x16 (256 GB/s 双向) 写入 B300 HBM3e，完全不经过 Grace CPU 内存拷贝'],
+          ['GPUDirect Storage (GDS)', '前端 E1.S NVMe 固态硬盘（PCIe Gen5 x4）直接挂载到 CX-8 下行口，大模型权重与数据集直接通过 CX-8 内部交换路由进 B300 显存，释放 CPU 算力'],
+          ['网内计算与拥塞控制', '原生硬件加速 SHARP v4、自适应路由 (Adaptive Routing)、基于遥测的精密拥塞控制 (PCC) 以及线速 IPsec / TLS / MACsec 加密']
+        ]
+      },
+      {
+        badge: 'NVLINK 5 PHYSICAL LAYER SECRETS',
+        title: 'NVLink 5 为什么用 5,184 根无源铜缆而不用光纤？',
+        items: [
+          ['功耗狂省 ~20 kW/柜', '若把 130 TB/s 柜内互联换成光模块，光收发器与 DSP 芯片将额外吞掉 ~20 kW 功耗和巨额成本；无源铜缆本身 0 功耗！'],
+          ['亚微秒级超低延迟', '省去光电转换 (E/O-O/E) 与长 FEC 编解码，GPU 跨托盘访问另一颗 GPU 的 HBM3e 延迟极低，72 卡真正如同一张巨卡'],
+          ['极高可靠性 (MTBF)', '光模块是超大规模 AI 集群最常见的故障源之一；模块化铝制无源铜缆盒出厂预检，彻底消除几百个机内光模块链路闪断风险'],
+          ['带宽密度碾压 PCIe', '单卡 NVLink 5 双向 1,800 GB/s = 7× PCIe Gen6 x16 (256 GB/s) = 14× PCIe Gen5 x16 (128 GB/s)']
+        ]
+      }
+    ],
+    b300Engines: [
+      { name: '2nd-Gen Transformer Engine + 2× Attention SFU', badge: '1.5× FP4 稠密 · 2× 注意力', desc: '原生支持细粒度微张量缩放 (Micro-Tensor Scaling) FP4 精度，同时将处理 Softmax/超越函数的特殊功能单元 (SFU) 吞吐翻倍，专为 DeepSeek-R1 等长上下文推理与 MoE 架构优化。' },
+      { name: '800 GB/s 硬件解压引擎 (Decompression Engine)', badge: 'LZ4 / Snappy / Deflate', desc: 'B300 片上专用硬件解压单元，最高 800 GB/s 线速直接解压来自 E1.S NVMe 或并行存储的压缩训练语料与数据库分片，彻底消除 CPU 解压瓶颈。' },
+      { name: 'RAS 预测性自愈引擎 (Reliability Engine)', badge: '芯片级 AI 故障预测', desc: '内置全芯片实时遥测与 AI 预测诊断引擎，在内存单元退化、静默数据错误 (SDC) 或逻辑异常触发崩溃前提前隔离与页退服，保障万卡集群数周连续训练不中断。' },
+      { name: '机密计算引擎 (Confidential Computing)', badge: '全线速硬件加密隔离', desc: '业界首个支持全性能无损加密的 AI 机密计算架构，采用硬件可信执行环境 (TEE) 保护正在训练/推理中的万亿参数模型权重与企业私密数据，连宿主机管理员亦无法窥探。' }
     ]
   }
 };

@@ -16,6 +16,7 @@ export class BandwidthOverlay {
 
     this.enabled = false;
     this.activeMode = 'rack';
+    this.activeFilter = 'all'; // 'all' | 'nvlink' | 'network' | 'memory' | 'power'
     this.explodeAmount = 0;
     this.entries = []; // { def, line, startDot, endDot, packets[], badgeEl, midPos, curve }
     this._projVec = new THREE.Vector3();
@@ -25,6 +26,22 @@ export class BandwidthOverlay {
     this.enabled = enabled;
     this.root.visible = enabled;
     this.containerEl.style.display = enabled ? 'block' : 'none';
+  }
+
+  setFilter(filter) {
+    this.activeFilter = filter || 'all';
+    this._applyFilterVisibility();
+  }
+
+  _applyFilterVisibility() {
+    for (const item of this.entries) {
+      const match = this.activeFilter === 'all' || !item.def.group || item.def.group === this.activeFilter;
+      if (item.tubeMesh) item.tubeMesh.visible = match;
+      item.startDot.visible = match;
+      item.endDot.visible = match;
+      for (const p of item.packets) p.mesh.visible = match;
+      item.badgeEl.style.display = match ? 'block' : 'none';
+    }
   }
 
   setMode(mode, explodeAmount = 0) {
@@ -90,6 +107,7 @@ export class BandwidthOverlay {
     }
 
     this._rebuildCurves(explodeAmount);
+    this._applyFilterVisibility();
   }
 
   setExplode(explodeAmount) {
@@ -98,6 +116,7 @@ export class BandwidthOverlay {
     }
     this.explodeAmount = explodeAmount;
     this._rebuildCurves(explodeAmount);
+    this._applyFilterVisibility();
   }
 
   _rebuildCurves(a) {
@@ -125,6 +144,7 @@ export class BandwidthOverlay {
       const geo = new THREE.TubeGeometry(item.curve, 24, radius, 8, false);
       const mesh = new THREE.Mesh(geo, item.tubeMat);
       mesh.renderOrder = 19;
+      mesh.visible = this.activeFilter === 'all' || !item.def.group || item.def.group === this.activeFilter;
       this.root.add(mesh);
       item.tubeMesh = mesh;
     }

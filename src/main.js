@@ -607,6 +607,22 @@ toggleBandwidth.addEventListener('change', (e) => {
   }
 });
 
+// 3D Bandwidth Layer Subsystem Filter Pills (All / NVLink / CX-8 & PCIe / Memory & C2C / Power & Cooling)
+const bwFilterBtns = document.querySelectorAll('[data-bw-filter]');
+bwFilterBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const filter = btn.dataset.bwFilter;
+    bwFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+    if (!toggleBandwidth.checked) {
+      toggleBandwidth.checked = true;
+      bandwidthOverlay.setEnabled(true);
+      calloutsEnabled = false;
+      toggleCallouts.checked = false;
+    }
+    bandwidthOverlay.setFilter(filter);
+  });
+});
+
 toggleXray.addEventListener('change', (e) => {
   xrayEnabled = e.target.checked;
   views[currentMode].setXRay(xrayEnabled);

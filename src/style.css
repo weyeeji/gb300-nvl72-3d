@@ -1397,5 +1397,158 @@ html, body, #app {
   display: block;
 }
 
+/* 3D Bandwidth Filter Pills & Quick Doc Row */
+.bw-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.bw-fbtn {
+  flex: 1 1 auto;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.bw-fbtn:hover {
+  color: #fff;
+  border-color: rgba(0, 245, 212, 0.5);
+}
+
+.bw-fbtn.active {
+  background: rgba(0, 245, 212, 0.18);
+  border-color: #00f5d4;
+  color: #00f5d4;
+}
+
+.quick-doc-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-bottom: 3px;
+}
+
+.quick-doc-row .topo-quick-btn {
+  margin-bottom: 0;
+  padding: 6px 5px;
+  font-size: 10.5px;
+}
+
+.topo-quick-btn.accent-purple {
+  background: rgba(168, 85, 247, 0.14);
+  border-color: rgba(168, 85, 247, 0.45);
+  color: #d8b4fe;
+}
+
+.topo-quick-btn.accent-purple:hover {
+  background: rgba(168, 85, 247, 0.28);
+  border-color: #d8b4fe;
+  color: #fff;
+}
+
+/* Animated AI Workload Data-Path Simulator (Diagram 5) */
+.sim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.sim-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.sim-btn:hover {
+  color: #fff;
+  border-color: rgba(118, 185, 0, 0.5);
+}
+
+.sim-btn.active {
+  background: rgba(118, 185, 0, 0.24);
+  border-color: var(--nv-green-bright);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(118, 185, 0, 0.22);
+}
+
+.sim-node {
+  opacity: 0.32;
+  transition: opacity 0.25s ease;
+}
+
+.sim-node.active {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(149, 230, 0, 0.28));
+}
+
+.idle-edge {
+  stroke: #334155;
+  stroke-width: 2;
+  opacity: 0.35;
+}
+
+.flow-edge {
+  stroke-width: 4;
+  stroke-dasharray: 10 8;
+  animation: flowDash 0.85s linear infinite;
+}
+
+.flow-edge.cyan { stroke: #00f5d4; filter: drop-shadow(0 0 6px #00f5d4); }
+.flow-edge.orange { stroke: #fb923c; filter: drop-shadow(0 0 6px #fb923c); }
+.flow-edge.green { stroke: #95e600; filter: drop-shadow(0 0 6px #95e600); }
+.flow-edge.purple { stroke: #c084fc; filter: drop-shadow(0 0 6px #c084fc); }
+.flow-edge.gold { stroke: #fde047; filter: drop-shadow(0 0 6px #fde047); }
+
+@keyframes flowDash {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+
+.sim-summary-box {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  background: rgba(15, 23, 36, 0.85);
+  border: 1px solid rgba(118, 185, 0, 0.35);
+}
+
+.sim-sum-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--nv-green-bright);
+  margin-bottom: 4px;
+}
+
+.sim-sum-path {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #e2e8f0;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+.sim-sum-lat {
+  font-size: 11.5px;
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+
 
 

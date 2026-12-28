@@ -7,10 +7,14 @@ export function renderTopologyWidget(containerEl, initialTab = 'tray') {
   let active = initialTab;
 
   const tabs = [
-    { id: 'tray', label: '① NVL72 单托盘芯片拓扑 (2 CPU + 4 GPU)' },
-    { id: 'cluster', label: '② 整柜 72-GPU & 双柜 144-GPU 跨机拓扑' },
-    { id: 'nvl4_vs_nvl72', label: '③ 对比：NVL4 直连 (300/450/600) vs NVL72' }
+    { id: 'tray', label: '① NVL72 单托盘芯片拓扑' },
+    { id: 'cluster', label: '② 双机柜 144-GPU 跨机拓扑' },
+    { id: 'nvl4_vs_nvl72', label: '③ NVL4 vs NVL72 对比' },
+    { id: 'pcie_cx8', label: '④ CX-8 内置 PCIe6 交换 & GDS' },
+    { id: 'simulator', label: '⑤ 🎬 AI 业务数据流动画' }
   ];
+
+  let activeFlow = 'moe'; // 'gds' | 'moe' | 'allreduce' | 'ckpt'
 
   function getSvg(id) {
     if (id === 'tray') {
@@ -229,6 +233,234 @@ export function renderTopologyWidget(containerEl, initialTab = 'tray') {
       </svg>`;
     }
 
+    if (id === 'pcie_cx8') {
+      return `
+      <svg viewBox="0 0 980 465" class="topo-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="p-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+          </marker>
+          <marker id="p-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#95e600"/>
+          </marker>
+          <marker id="p-gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#facc15"/>
+          </marker>
+        </defs>
+
+        <text x="490" y="28" text-anchor="middle" fill="#f8fafc" font-size="14.5" font-weight="800">单块 Bianca 主板内部：ConnectX-8 内置 48-Lane PCIe Gen6 交换机 + GPUDirect 全通路</text>
+        <text x="490" y="47" text-anchor="middle" fill="#94a3b8" font-size="11">1U 托盘含 2 组对称结构 · CX-8 直接取代传统外置 Broadcom PCIe Switch 芯片</text>
+
+        <!-- Grace CPU -->
+        <rect x="30" y="84" width="176" height="148" rx="10" fill="#0c2d48" stroke="#38bdf8" stroke-width="2"/>
+        <text x="118" y="118" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">NVIDIA Grace CPU</text>
+        <text x="118" y="138" text-anchor="middle" fill="#38bdf8" font-size="11" font-family="monospace">72核 Arm Neoverse V2</text>
+        <text x="118" y="162" text-anchor="middle" fill="#c084fc" font-size="11" font-family="monospace" font-weight="700">480GB LPDDR5X ECC</text>
+        <text x="118" y="180" text-anchor="middle" fill="#a855f7" font-size="10.5" font-family="monospace">384 GB/s 聚合总线</text>
+        <text x="118" y="206" text-anchor="middle" fill="#94a3b8" font-size="10">负责调度/控制面，不卡数据面</text>
+
+        <!-- B300 GPU 0 & 1 -->
+        <rect x="296" y="72" width="212" height="86" rx="10" fill="#0f2918" stroke="#76b900" stroke-width="2"/>
+        <text x="402" y="96" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Blackwell Ultra B300 GPU 0</text>
+        <text x="402" y="115" text-anchor="middle" fill="#00f5d4" font-size="9.5" font-family="monospace" font-weight="700">288GB HBM3e(8TB/s) · 800GB/s 解压</text>
+        <text x="402" y="135" text-anchor="middle" fill="#facc15" font-size="9.2" font-family="monospace">PCIe6 x16 · NVLink5 (1800GB/s双)</text>
+
+        <rect x="296" y="176" width="212" height="86" rx="10" fill="#0f2918" stroke="#76b900" stroke-width="2"/>
+        <text x="402" y="200" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Blackwell Ultra B300 GPU 1</text>
+        <text x="402" y="219" text-anchor="middle" fill="#00f5d4" font-size="9.5" font-family="monospace" font-weight="700">288GB HBM3e(8TB/s) · 800GB/s 解压</text>
+        <text x="402" y="239" text-anchor="middle" fill="#facc15" font-size="9.2" font-family="monospace">PCIe6 x16 · NVLink5 (1800GB/s双)</text>
+
+        <!-- NVLink-C2C Grace <-> GPU 0 & 1 -->
+        <line x1="206" y1="130" x2="296" y2="115" stroke="#95e600" stroke-width="2.6" marker-start="url(#p-green)" marker-end="url(#p-green)"/>
+        <text x="250" y="108" text-anchor="middle" fill="#95e600" font-size="10" font-family="monospace" font-weight="800">450GB/s* C2C</text>
+        <line x1="206" y1="188" x2="296" y2="215" stroke="#95e600" stroke-width="2.6" marker-start="url(#p-green)" marker-end="url(#p-green)"/>
+        <text x="250" y="220" text-anchor="middle" fill="#95e600" font-size="10" font-family="monospace" font-weight="800">450GB/s* C2C</text>
+
+        <!-- 2x ConnectX-8 SuperNIC with Integrated 48-lane PCIe Gen6 Switch -->
+        <rect x="614" y="72" width="206" height="86" rx="10" fill="#0b2238" stroke="#38bdf8" stroke-width="2.2"/>
+        <text x="717" y="95" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">ConnectX-8 SuperNIC #0</text>
+        <text x="717" y="114" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-family="monospace" font-weight="800">内置 48-Lane PCIe Gen6 交换</text>
+        <text x="717" y="132" text-anchor="middle" fill="#7dd3fc" font-size="10" font-family="monospace">800G OSFP (100单 / 200双 GB/s)</text>
+        <text x="717" y="148" text-anchor="middle" fill="#94a3b8" font-size="9.5">SHARP v4 · 自适应路由 · 线速加密</text>
+
+        <rect x="614" y="176" width="206" height="86" rx="10" fill="#0b2238" stroke="#38bdf8" stroke-width="2.2"/>
+        <text x="717" y="199" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">ConnectX-8 SuperNIC #1</text>
+        <text x="717" y="218" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-family="monospace" font-weight="800">内置 48-Lane PCIe Gen6 交换</text>
+        <text x="717" y="236" text-anchor="middle" fill="#7dd3fc" font-size="10" font-family="monospace">800G OSFP (100单 / 200双 GB/s)</text>
+        <text x="717" y="252" text-anchor="middle" fill="#94a3b8" font-size="9.5">SHARP v4 · 自适应路由 · 线速加密</text>
+
+        <!-- PCIe Gen6 x16 Direct GPU <-> CX-8 (128单 / 256双 GB/s) -->
+        <line x1="508" y1="115" x2="614" y2="115" stroke="#38bdf8" stroke-width="3" marker-start="url(#p-cyan)" marker-end="url(#p-cyan)"/>
+        <text x="561" y="102" text-anchor="middle" fill="#38bdf8" font-size="10" font-family="monospace" font-weight="800">PCIe Gen6 x16</text>
+        <text x="561" y="132" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-family="monospace">128单 / 256双 GB/s</text>
+
+        <line x1="508" y1="219" x2="614" y2="219" stroke="#38bdf8" stroke-width="3" marker-start="url(#p-cyan)" marker-end="url(#p-cyan)"/>
+        <text x="561" y="206" text-anchor="middle" fill="#38bdf8" font-size="10" font-family="monospace" font-weight="800">PCIe Gen6 x16</text>
+        <text x="561" y="236" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-family="monospace">128单 / 256双 GB/s</text>
+
+        <!-- External 800G Fabric on Far Right -->
+        <line x1="820" y1="115" x2="868" y2="115" stroke="#00f5d4" stroke-width="3" marker-end="url(#p-cyan)"/>
+        <line x1="820" y1="219" x2="868" y2="219" stroke="#00f5d4" stroke-width="3" marker-end="url(#p-cyan)"/>
+        <rect x="868" y="84" width="90" height="168" rx="9" fill="#071e24" stroke="#00f5d4" stroke-width="1.8"/>
+        <text x="913" y="140" text-anchor="middle" fill="#00f5d4" font-size="11.5" font-weight="800">Quantum</text>
+        <text x="913" y="158" text-anchor="middle" fill="#00f5d4" font-size="11.5" font-weight="800">X800 IB</text>
+        <text x="913" y="178" text-anchor="middle" fill="#94a3b8" font-size="9.5">或 Spectrum-X</text>
+        <text x="913" y="198" text-anchor="middle" fill="#e2e8f0" font-size="10" font-family="monospace">800G/口</text>
+
+        <!-- Bottom: 4x E1.S NVMe SSDs + BlueField-3 DPU attached to CX-8 PCIe Switch -->
+        <rect x="556" y="314" width="264" height="74" rx="10" fill="#1e190b" stroke="#facc15" stroke-width="1.8"/>
+        <text x="688" y="338" text-anchor="middle" fill="#fde047" font-size="12" font-weight="800">4× 前端 E1.S NVMe SSD (PCIe Gen5 x4)</text>
+        <text x="688" y="357" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-family="monospace">单盘 16单/32双 GB/s · 直连 CX-8 下行口</text>
+        <text x="688" y="376" text-anchor="middle" fill="#fef08a" font-size="10">★ GPUDirect Storage (GDS): SSD → CX-8 → B300 零CPU拷贝</text>
+
+        <line x1="717" y1="262" x2="717" y2="314" stroke="#facc15" stroke-width="2.5" marker-start="url(#p-gold)" marker-end="url(#p-gold)"/>
+
+        <!-- Highlighted GPUDirect RDMA & GDS Shortcut Banner -->
+        <rect x="30" y="314" width="490" height="74" rx="10" fill="#0c1522" stroke="#38bdf8" stroke-dasharray="5 3" stroke-width="1.5"/>
+        <text x="48" y="338" fill="#38bdf8" font-size="12" font-weight="800">⚡ GPUDirect RDMA (跨机直通) 与 GPUDirect Storage (GDS)</text>
+        <text x="48" y="359" fill="#cbd5e1" font-size="11">• <tspan fill="#00f5d4" font-weight="700">GPUDirect RDMA</tspan>：远端 800G 梯度包 → CX-8 → PCIe Gen6 x16 → 直写 B300 HBM3e</text>
+        <text x="48" y="378" fill="#cbd5e1" font-size="11">• <tspan fill="#fde047" font-weight="700">GPUDirect Storage</tspan>：E1.S 压缩语料 → CX-8 内置交换 → B300 800GB/s 硬件解压引擎</text>
+
+        <!-- BlueField-3 note -->
+        <rect x="30" y="404" width="928" height="44" rx="8" fill="rgba(168,85,247,0.12)" stroke="#a855f7" stroke-width="1.3"/>
+        <text x="494" y="431" text-anchor="middle" fill="#e9d5ff" font-size="11.5">另配 <tspan fill="#c084fc" font-weight="800">BlueField-3 DPU (双口 400G)</tspan> 专职南北向存储/安全/VPC 隔离，以及 <tspan fill="#95e600" font-weight="800">1× 内部 M.2 OS 系统盘</tspan>，实现计算、存储、管理三网彻底解耦。</text>
+      </svg>`;
+    }
+
+    if (id === 'simulator') {
+      const flows = {
+        gds: {
+          title: '场景 ①：大模型权重加载 & GPUDirect Storage (GDS) 极速推理',
+          summary: 'E1.S NVMe (PCIe5 x4) → CX-8 内置 PCIe6 交换机 → B300 800GB/s 硬件解压引擎 → 288GB HBM3e (8 TB/s) ↔ 双硅片 NV-HBI (10 TB/s) + 2× Attention SFU',
+          latency: '数据直通 HBM3e 绕过 Grace CPU 内存拷贝，权重冷启动提速 3–5×',
+          activeNodes: ['ssd', 'cx8', 'b300_a', 'hbm'],
+          activeEdges: ['ssd_cx8', 'cx8_b300a', 'b300a_hbm']
+        },
+        moe: {
+          title: '场景 ②：整柜 72-GPU MoE Expert All-to-All (柜内 NVLink 5)',
+          summary: 'B300 GPU 0 ↔ 背部 5,184 根无源铜缆 (1,800 GB/s 双向) ↔ 18× 第五代 NVSwitch (SHARP v4 硬件归约 · 130 TB/s 双向) ↔ 柜内其余 71 颗 B300 GPU',
+          latency: '亚微秒级零光电转换延迟，72 颗 GPU 共享 20.7 TB HBM3e 统一显存池',
+          activeNodes: ['b300_a', 'nvswitch', 'b300_b', 'hbm'],
+          activeEdges: ['b300a_hbm', 'b300a_nvsw', 'nvsw_b300b']
+        },
+        allreduce: {
+          title: '场景 ③：双机柜 144-GPU 跨柜 AllReduce 分布式训练 (GPUDirect RDMA)',
+          summary: '机柜#1 B300 → PCIe Gen6 x16 (256 GB/s 双) → ConnectX-8 (800G OSFP) → 顶部 4-Rail 光纤 → Quantum-X800 Q3400 (SHARP v4 跨柜归约) → 机柜#2 B300',
+          latency: '1-Hop 轨道对齐无阻塞跨柜，双柜对传 57.6 单 / 115.2 双 Tb/s',
+          activeNodes: ['b300_a', 'cx8', 'q3400', 'rack2'],
+          activeEdges: ['cx8_b300a', 'cx8_q3400', 'q3400_rack2']
+        },
+        ckpt: {
+          title: '场景 ④：万亿参数 Checkpoint 异步落盘 (Grace + BlueField-3 卸载)',
+          summary: 'B300 HBM3e → NVLink-C2C (450 GB/s 双/卡) → Grace 480GB LPDDR5X (异步秒级快照，GPU 立刻恢复训练！) → BlueField-3 DPU (双口 400G 硬件加密/压缩) → Spectrum-X 并行全闪存储',
+          latency: 'GPU 暂停时间缩短至秒级，后台由 Grace + DPU 异步写入并行文件系统',
+          activeNodes: ['hbm', 'b300_a', 'grace', 'bf3', 'storage'],
+          activeEdges: ['b300a_hbm', 'b300a_grace', 'grace_bf3', 'bf3_storage']
+        }
+      };
+      const cur = flows[activeFlow] || flows.moe;
+      const isN = (k) => cur.activeNodes.includes(k);
+      const isE = (k) => cur.activeEdges.includes(k);
+
+      return `
+      <div class="sim-controls">
+        <button class="sim-btn${activeFlow === 'gds' ? ' active' : ''}" data-flow="gds">① GDS 权重加载与推理</button>
+        <button class="sim-btn${activeFlow === 'moe' ? ' active' : ''}" data-flow="moe">② 72-GPU 柜内 MoE (NVLink 5)</button>
+        <button class="sim-btn${activeFlow === 'allreduce' ? ' active' : ''}" data-flow="allreduce">③ 144-GPU 跨柜 AllReduce (CX-8)</button>
+        <button class="sim-btn${activeFlow === 'ckpt' ? ' active' : ''}" data-flow="ckpt">④ Checkpoint 异步落盘 (BF-3)</button>
+      </div>
+      <svg viewBox="0 0 980 370" class="topo-svg" xmlns="http://www.w3.org/2000/svg">
+        <!-- Edges (Inactive dim vs Active glowing animated dash!) -->
+        <line x1="150" y1="92" x2="275" y2="92" class="${isE('b300a_hbm') ? 'flow-edge cyan' : 'idle-edge'}"/>
+        <line x1="390" y1="138" x2="390" y2="225" class="${isE('b300a_nvsw') ? 'flow-edge orange' : 'idle-edge'}"/>
+        <line x1="505" y1="265" x2="620" y2="265" class="${isE('nvsw_b300b') ? 'flow-edge orange' : 'idle-edge'}"/>
+        <line x1="330" y1="138" x2="180" y2="225" class="${isE('b300a_grace') ? 'flow-edge green' : 'idle-edge'}"/>
+        <line x1="150" y1="305" x2="150" y2="335" class="${isE('grace_bf3') ? 'flow-edge purple' : 'idle-edge'}"/>
+        <line x1="255" y1="312" x2="620" y2="338" class="${isE('bf3_storage') ? 'flow-edge purple' : 'idle-edge'}"/>
+
+        <line x1="505" y1="92" x2="615" y2="92" class="${isE('cx8_b300a') ? 'flow-edge cyan' : 'idle-edge'}"/>
+        <line x1="705" y1="138" x2="705" y2="182" class="${isE('ssd_cx8') ? 'flow-edge gold' : 'idle-edge'}"/>
+        <line x1="795" y1="92" x2="848" y2="92" class="${isE('cx8_q3400') ? 'flow-edge cyan' : 'idle-edge'}"/>
+        <line x1="905" y1="138" x2="905" y2="225" class="${isE('q3400_rack2') ? 'flow-edge cyan' : 'idle-edge'}"/>
+
+        <!-- Nodes -->
+        <g class="${isN('hbm') ? 'sim-node active' : 'sim-node'}">
+          <rect x="24" y="54" width="128" height="76" rx="9" fill="#072227" stroke="#00f5d4" stroke-width="2"/>
+          <text x="88" y="84" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">288GB HBM3e</text>
+          <text x="88" y="105" text-anchor="middle" fill="#00f5d4" font-size="10.5" font-family="monospace">8 TB/s 显存总线</text>
+        </g>
+
+        <g class="${isN('b300_a') ? 'sim-node active' : 'sim-node'}">
+          <rect x="275" y="46" width="230" height="92" rx="10" fill="#102b19" stroke="#76b900" stroke-width="2.2"/>
+          <text x="390" y="75" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">B300 Ultra GPU (机柜#1)</text>
+          <text x="390" y="96" text-anchor="middle" fill="#95e600" font-size="10.5" font-family="monospace">15稠/20稀 PF FP4 · 10 TB/s 双芯</text>
+          <text x="390" y="116" text-anchor="middle" fill="#facc15" font-size="10" font-family="monospace">800GB/s 解压 · 2× Attention SFU</text>
+        </g>
+
+        <g class="${isN('cx8') ? 'sim-node active' : 'sim-node'}">
+          <rect x="615" y="48" width="180" height="88" rx="10" fill="#0a2036" stroke="#38bdf8" stroke-width="2.2"/>
+          <text x="705" y="76" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">ConnectX-8 SuperNIC</text>
+          <text x="705" y="96" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-family="monospace">内置 48-Lane PCIe6 交换</text>
+          <text x="705" y="116" text-anchor="middle" fill="#7dd3fc" font-size="10" font-family="monospace">800G OSFP · RDMA/GDS</text>
+        </g>
+
+        <g class="${isN('q3400') ? 'sim-node active' : 'sim-node'}">
+          <rect x="848" y="54" width="112" height="84" rx="9" fill="#071e26" stroke="#00f5d4" stroke-width="2"/>
+          <text x="904" y="84" text-anchor="middle" fill="#00f5d4" font-size="12" font-weight="800">Q3400 800G</text>
+          <text x="904" y="103" text-anchor="middle" fill="#e2e8f0" font-size="10" font-family="monospace">144口 · SHARP v4</text>
+          <text x="904" y="122" text-anchor="middle" fill="#94a3b8" font-size="9.5">4-Rail 1-Hop</text>
+        </g>
+
+        <g class="${isN('ssd') ? 'sim-node active' : 'sim-node'}">
+          <rect x="630" y="180" width="150" height="50" rx="8" fill="#211b09" stroke="#facc15" stroke-width="1.8"/>
+          <text x="705" y="201" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">E1.S NVMe SSD (×8)</text>
+          <text x="705" y="219" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="monospace">PCIe Gen5 x4 · GDS 直通</text>
+        </g>
+
+        <g class="${isN('grace') ? 'sim-node active' : 'sim-node'}">
+          <rect x="44" y="225" width="212" height="80" rx="9" fill="#0c2d48" stroke="#38bdf8" stroke-width="2"/>
+          <text x="150" y="253" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">Grace CPU + 480GB LPDDR5X</text>
+          <text x="150" y="273" text-anchor="middle" fill="#95e600" font-size="10.5" font-family="monospace">NVLink-C2C 450 GB/s* / 卡</text>
+          <text x="150" y="292" text-anchor="middle" fill="#c084fc" font-size="10" font-family="monospace">384 GB/s ECC 异步快照缓冲</text>
+        </g>
+
+        <g class="${isN('nvswitch') ? 'sim-node active' : 'sim-node'}">
+          <rect x="295" y="225" width="210" height="80" rx="9" fill="#261709" stroke="#f97316" stroke-width="2"/>
+          <text x="400" y="253" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">18× NVSwitch 5 (5,184铜缆)</text>
+          <text x="400" y="273" text-anchor="middle" fill="#fb923c" font-size="10.5" font-family="monospace">单卡 1,800 GB/s* · 整柜 130 TB/s*</text>
+          <text x="400" y="292" text-anchor="middle" fill="#fed7aa" font-size="9.5">SHARP v4 柜内硬件归约</text>
+        </g>
+
+        <g class="${isN('b300_b') ? 'sim-node active' : 'sim-node'}">
+          <rect x="620" y="238" width="166" height="58" rx="9" fill="#102b19" stroke="#76b900" stroke-width="2"/>
+          <text x="703" y="263" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">柜内其余 71× B300</text>
+          <text x="703" y="282" text-anchor="middle" fill="#95e600" font-size="10" font-family="monospace">共享 20.7 TB HBM3e</text>
+        </g>
+
+        <g class="${isN('rack2') ? 'sim-node active' : 'sim-node'}">
+          <rect x="844" y="225" width="118" height="80" rx="9" fill="#102b19" stroke="#76b900" stroke-width="2"/>
+          <text x="903" y="255" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">机柜 #2</text>
+          <text x="903" y="274" text-anchor="middle" fill="#95e600" font-size="10.5" font-family="monospace">72× B300 GPU</text>
+          <text x="903" y="293" text-anchor="middle" fill="#7dd3fc" font-size="9.5">合计 144 GPU</text>
+        </g>
+
+        <g class="${isN('bf3') ? 'sim-node active' : 'sim-node'}">
+          <rect x="44" y="322" width="212" height="40" rx="8" fill="#1d102b" stroke="#a855f7" stroke-width="1.8"/>
+          <text x="150" y="346" text-anchor="middle" fill="#e9d5ff" font-size="11" font-weight="800">BlueField-3 DPU (双口 400G 卸载)</text>
+        </g>
+
+        <g class="${isN('storage') ? 'sim-node active' : 'sim-node'}">
+          <rect x="620" y="318" width="342" height="44" rx="8" fill="#1d102b" stroke="#a855f7" stroke-width="1.8"/>
+          <text x="791" y="344" text-anchor="middle" fill="#e9d5ff" font-size="11.5" font-weight="800">Spectrum-X SN5600 → 并行全闪存储 (WEKA/Lustre)</text>
+        </g>
+      </svg>
+      <div class="sim-summary-box">
+        <div class="sim-sum-title">${cur.title}</div>
+        <div class="sim-sum-path">${cur.summary}</div>
+        <div class="sim-sum-lat">✓ ${cur.latency}</div>
+      </div>`;
+    }
+
     // Tab 3: Direct comparison of the NVL4 diagram the user uploaded vs GB300 NVL72!
     return `
       <svg viewBox="0 0 980 465" class="topo-svg" xmlns="http://www.w3.org/2000/svg">
@@ -351,6 +583,12 @@ export function renderTopologyWidget(containerEl, initialTab = 'tray') {
     containerEl.querySelectorAll('[data-topo]').forEach((btn) => {
       btn.addEventListener('click', () => {
         active = btn.dataset.topo;
+        render();
+      });
+    });
+    containerEl.querySelectorAll('[data-flow]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFlow = btn.dataset.flow;
         render();
       });
     });

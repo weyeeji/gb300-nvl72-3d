@@ -104,6 +104,67 @@ export function initEncyclopediaModal() {
       return;
     }
 
+    if (activeTab === 'protocols') {
+      contentEl.innerHTML = `
+        <p class="enc-intro">${d.intro}</p>
+        <div class="enc-kpi-grid">
+          ${d.cx8Highlights.map((h) => `
+            <div class="enc-kpi">
+              <div class="enc-kpi-k">${h.k}</div>
+              <div class="enc-kpi-v" style="font-size:15.5px">${h.v}</div>
+              <div class="enc-kpi-s">${h.sub}</div>
+            </div>`).join('')}
+        </div>
+
+        <div class="enc-section-label">一、6 大高速互联总线与协议物理层硬核对比</div>
+        <div class="enc-table-wrap">
+          <table class="enc-table">
+            <thead>
+              <tr>${d.protocolHeaders.map((th) => `<th>${th}</th>`).join('')}</tr>
+            </thead>
+            <tbody>
+              ${d.protocolRows.map((row, idx) => `
+                <tr class="${idx === 1 || idx === 3 ? 'highlight-row' : ''}">
+                  <td class="col-key">${row[0]}</td>
+                  <td class="col-muted">${row[1]}</td>
+                  <td class="col-val">${row[2]}</td>
+                  <td class="col-val" style="color:#38bdf8">${row[3]}</td>
+                  <td style="color:#95e600;font-weight:700">${row[4]}</td>
+                  <td style="color:#cbd5e1">${row[5]}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="enc-section-label" style="margin-top:16px">二、ConnectX-8 内置 PCIe Gen6 交换 &amp; NVLink 5 铜缆物理层揭秘</div>
+        <div class="enc-silicon-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:18px">
+          ${d.cx8Details.map((card) => `
+            <div class="enc-card">
+              <div class="enc-card-badge">${card.badge}</div>
+              <h3>${card.title}</h3>
+              <div class="enc-kv-list">
+                ${card.items.map(([k, v]) => `
+                  <div class="enc-kv-row">
+                    <span class="enc-kv-k">${k}</span>
+                    <span class="enc-kv-v">${v}</span>
+                  </div>`).join('')}
+              </div>
+            </div>`).join('')}
+        </div>
+
+        <div class="enc-section-label">三、Blackwell Ultra B300 芯片内部 4 大专用硬件引擎</div>
+        <div class="enc-kpi-grid" style="grid-template-columns:repeat(2,1fr)">
+          ${d.b300Engines.map((eng) => `
+            <div class="enc-card">
+              <div class="enc-card-badge">${eng.badge}</div>
+              <h3>${eng.name}</h3>
+              <div style="font-size:12px;color:#cbd5e1;line-height:1.58">${eng.desc}</div>
+            </div>`).join('')}
+        </div>
+      `;
+      return;
+    }
+
     if (activeTab === 'power') {
       contentEl.innerHTML = `
         <p class="enc-intro">${d.intro}</p>

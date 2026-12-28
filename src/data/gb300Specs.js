@@ -365,16 +365,18 @@ export const SUBPART_SPECS = {
     desc: '面对单托盘超过 6.5 kW 的极端热流密度，纯铜微通道冷板紧密压合在 4 颗 B300 与 2 颗 Grace 芯片表面，冷却液从背部蓝色盲插快接头进入，流经并行分液管吸收热量后从红色快接头排出。'
   },
   part_cx8: {
-    category: 'SCALE-OUT SUPER-NIC · ×4 PER TRAY',
-    title: 'NVIDIA ConnectX-8 800G 夹层网卡',
-    subtitle: '每颗 B300 独享 800 Gb/s 横向扩展网络通道',
+    category: 'SCALE-OUT SUPER-NIC + PCIE GEN6 SWITCH · ×4 PER TRAY',
+    title: 'NVIDIA ConnectX-8 800G SuperNIC',
+    subtitle: '业界首颗内置 48-lane PCIe Gen6 交换机的 800Gb/s 超级网卡',
     specs: [
-      { k: '单卡速率', v: '800 Gb/s (OSFP 光模块)' },
-      { k: '单托盘总带宽', v: '3.2 Tb/s Scale-Out' },
+      { k: '网络线速 (OSFP)', v: '800Gb/s单 / 1.6Tb/s双' },
+      { k: '等效字节吞吐', v: '100GB/s单 / 200GB/s双' },
+      { k: '内置 PCIe 交换', v: '48 Lanes PCIe Gen6 (64GT/s)' },
+      { k: '主机/GPU 接口', v: 'PCIe Gen6 x16 (128单/256双 GB/s)' },
       { k: '支持协议', v: 'Quantum-X800 IB / Spectrum-X' },
-      { k: '主机接口', v: 'PCIe Gen6 x16 集成交换' }
+      { k: '核心直通加速', v: 'GPUDirect RDMA + GDS + SHARP v4' }
     ],
-    desc: 'GB300 的重大升级之一：每个计算托盘配备 4 颗 ConnectX-8 800 Gb/s SuperNIC 夹层卡，为每颗 B300 GPU 提供高达 800 Gb/s 的跨机柜横向扩展带宽，比前代翻倍。'
+    desc: 'GB300 的标志性架构革新：每托盘集成 4 颗 ConnectX-8 超级网卡，不仅将单 GPU 跨机柜带宽翻倍至 800 Gb/s，更首次在网卡内部集成 48 通道 PCIe Gen6 交换机，省去主板独立 PCIe Switch 芯片，直接打通 E1.S NVMe 固态硬盘 → B300 HBM3e 的 GPUDirect Storage (GDS) 与跨机 GPUDirect RDMA 零拷贝高速通道。'
   },
   part_bf3: {
     category: 'INFRASTRUCTURE DPU & NVME STORAGE',
