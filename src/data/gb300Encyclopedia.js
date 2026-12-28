@@ -353,6 +353,7 @@ export const BANDWIDTH_LINKS = {
 // =============================================================================
 export const ENCYCLOPEDIA_TABS = [
   { id: 'guide', label: '🎓 从零到大师导览' },
+  { id: 'superpod', label: '🏢 SuperPOD RA 全景 (1–16 SU)' },
   { id: 'compute', label: '⚡ 算力与 AI 性能' },
   { id: 'silicon', label: '❖ B300 & Grace 芯片' },
   { id: 'bandwidth', label: '⇄ 互联带宽 & 拓扑图' },
@@ -420,10 +421,10 @@ export const ENCYCLOPEDIA_DATA = {
         badge: 'SWITCH & NETWORKING SILICON',
         title: 'NVSwitch 5 + ConnectX-8 + BlueField-3',
         items: [
-          ['NVSwitch 5 (×18)', 'TSMC 4NP · 500亿晶体管 · 72口×100GB/s = 7.2 TB/s双向/芯片 · SHARP v4'],
-          ['ConnectX-8 (×72)', '每GPU独享 800 Gb/s 单向 (1.6 Tb/s 双向) · PCIe Gen6 x16'],
-          ['BlueField-3 (×18–36)', '双口 400G B3240 DPU · 存储/安全/东西向硬件卸载'],
-          ['本地 NVMe 存储', '每托盘最多 8× E1.S (PCIe Gen5 x4) + 1× 内部 M.2 OS 盘']
+          ['NVSwitch 5 (×18)', 'TSMC 4NP · 500亿晶体管 · 72口×100GB/s = 7.2 TB/s双向 · 前置 2×COMe RJ45(NVOS) + BMC + Leak口 · NMX-M 管理'],
+          ['ConnectX-8 (×72)', '每GPU独享 800 Gb/s XDR IB 单向 (1.6 Tb/s 双向) · 内置 48-Lane PCIe Gen6 交换'],
+          ['BlueField-3 (×18)', 'DGX 标配每托盘 1× BF3240 (2×400G)：口1专供 400G RoCEv2 存储 (/31)，口2专供 ≥200G 带内管理'],
+          ['本地 NVMe 存储', 'DGX 标配 4× 3.84TB E1.S NVMe (RAID0) + 1× 1.92TB M.2 OS 系统盘 (OEM 最高支持 8× E1.S)']
         ]
       }
     ]
@@ -509,8 +510,8 @@ export const ENCYCLOPEDIA_DATA = {
       ['U24–U32', '中央 NVLink 5 交换托盘', '9× 1U (18× 第五代 NVSwitch)', '居中布置使上 10 / 下 8 计算托盘铜缆等长、损耗最小'],
       ['U16–U23', '下部 GB300 计算托盘', '8× 1U (32× B300 + 16× Grace)', '与上部 10 托盘合计 18 托盘 = 72 GPU + 36 CPU'],
       ['U12–U15', '下部 33 kW 直流电源框', '4× 1U (24× 5.5kW 钛金 PSU)', '与上部平衡重心，向直流母排下区 (1400A) 供电'],
-      ['U08–U11', 'BBU / 超级电容储能框', '储能 ~65 J/GPU (~4.68 kJ/柜)', '毫秒级释放电流平滑大模型同步尖峰 (~30% 削峰)'],
-      ['U01–U07', '液冷底座接口 & 漏液检测', '红蓝主接口 + 全周漏液传感绳', '承接外部 CDU 并联管路，底部承重稳固全柜 ~1.58 吨']
+      ['U08–U11', 'BBU / 超级电容储能框', '集成储能 (~65 J/GPU) + 电源刹车口', '电源框内置扩容储能平滑 AI 尖峰，尾部 RJ45 支持 Power Brake 紧急降功率'],
+      ['U01–U07', '抗震底座 (Seismic Bracing) & 液冷接口', '红蓝主接口 + 抗震支架 + 漏液传感', '官方 Figure 2 底部抗震结构，承重 ~1.58 吨并承接外部 CDU 并联管路']
     ],
     mathProof: [
       { title: '为什么刚好是 5,184 根铜缆？', formula: '72 GPU × 18 条 NVLink 5 链路 × 4 对双轴差分铜缆 (2 TX + 2 RX, 200G PAM4) = 5,184 根', detail: '每托盘 4 卡尾部有 4 个专用盲插连接器（每托盘 288 对铜缆 × 18 托盘 = 5,184 根），总长超 2 英里 (3.2 km)，相比光互联省电约 20 kW/柜。' },
@@ -518,10 +519,61 @@ export const ENCYCLOPEDIA_DATA = {
       { title: '为什么两台 GB300 只需 72 根 Y 线或 144 根光纤？', formula: '2 柜 × 72 ConnectX-8 (800G) = 144 口 → 刚好插满 1 台 Q3400 (72 个 1.6T 双口笼) 或 2 台 Q3200 (4×36口)', detail: '两台机柜单层叶交换机即可无阻塞打通（不需要 Spine 层）；短距用 1拖2 Y型分支线仅 72 根，长距用单口 MPO 光纤为 144 根（288 是两端插头数，非线缆数）。' }
     ],
     softwareStack: [
-      { name: 'NVIDIA Dynamo', role: 'AI 工厂分布式推理操作系统', desc: '将大模型推理的 Prefill（预填充）与 Decode（解码）阶段动态解耦调度到不同 GB300 节点，配合 KV Cache 感知路由实现最高 Token/$ 吞吐。' },
-      { name: 'TensorRT-LLM & FP4', role: 'Blackwell Ultra 推理引擎', desc: '原生调用 B300 增强型 FP4 微张量缩放与 2× Attention 硬件加速，将 671B–万亿级 MoE 模型常驻 20.7 TB HBM3e 内极速推理。' },
-      { name: 'NCCL + SHARP v4', role: '集合通信与网内计算', desc: '柜内通过 NVLink 5 18 颗 NVSwitch、跨柜通过 Quantum-X800 Q3400 直接在交换芯片内部完成 AllReduce 归约，大幅降低通信延迟。' },
-      { name: 'NVIDIA Mission Control', role: '液冷机柜自动化运维中枢', desc: '统一监控 18× BMC、8× 电源框、超级电容与 CDU 液冷压力/温度/漏液传感，支持节点异常自动隔离与大模型训练断点无感自愈恢复。' }
+      { name: 'Layer 5: NVIDIA AI Enterprise', role: '应用层 (NIM / AI SDK / 微服务 / NGC / Magnum IO)', desc: '面向生产级 LLM 与生成式 AI 的云原生平台，内置 NIM 推理微服务、Dynamo 分布式推理编排、TensorRT-LLM 与 NGC 优化容器目录。' },
+      { name: 'Layer 4: Mission Control & Run:ai', role: '编排与自愈层 (Run:ai + Autonomous Job Recovery)', desc: 'Run:ai 采用双平面分布架构（Control Plane 跑在用户态 K8s，Cluster 组件跑在管理态 K8s），支持动态 GPU 编排；配合 Slurm 实现内存级 Checkpoint 无感故障自愈。' },
+      { name: 'Layer 3: Base Command Manager (BCM)', role: '集群运维核心层 (Slurm / 漏液 / BMS / 能效)', desc: '集成 Slurm、自动化装机 (Provisioning)、资产与机柜管理、液冷漏液监控与控制、BMS 建筑管理系统对接、固件自动升级与能效功耗曲线 (Energy-Optimized Power Profiles)。' },
+      { name: 'Layer 2: 遥测观测 & 诊断自愈层', role: 'Grafana/Prometheus/Loki + 自主硬件恢复', desc: '全栈遥测与日志观测（Grafana / Prometheus / Loki）联动基线压测、集群健康巡检与 Autonomous Hardware Recovery，将故障排查与恢复时间大幅压缩。' },
+      { name: 'Layer 1: 裸金属 & 基础设施服务层', role: 'Base OS/Drivers + UFM (IB) + NMX-M (NVLink)', desc: '底层驱动与 OS 栈，叠加 UFM Enterprise（实时监控与 AI 治理 Quantum-X800 InfiniBand 网络）、NMX-M（专用 NVLink 交换托盘管控与遥测）以及存储/以太网服务。' },
+      { name: 'Foundation: Data Center BMS (OT 集成)', role: '机房基础设施闭环层 (Tier 3 / TIA942-B)', desc: '通过客户边缘上联（eBGP + 独立 VTEP，非信任区策略隔离）与数据中心建筑管理系统 (BMS) 打通供电与液冷实时遥测。' }
+    ]
+  },
+
+  superpod: {
+    intro: '完整收录 NVIDIA 官方《DGX SuperPOD Reference Architecture (Featuring DGX GB300 Systems)》(dgx-spod-gb300-ra.pdf, 36页) 全部核心设计规范：以「1 SU = 8 台 DGX GB300 = 576 GPU = 1.2 MW」为标准积木，采用两层 Fat-Tree 无缝扩展至 16 SU（128 机柜 / 9,216 GPU）。',
+    suKpis: [
+      { k: '1 个标准扩展单元 (1 SU)', v: '8 柜 · 576 GPU', sub: '144 计算托盘 · 288 Grace CPU · 1.2 MW TDP' },
+      { k: '两层 Fat-Tree 最大规模', v: '16 SU · 9,216 GPU', sub: '128 台 DGX GB300 机柜 (单套架构平滑扩展)' },
+      { k: '机房可用性等级标准', v: 'Tier 3 / Rated 3', sub: 'Uptime Tier 3 / TIA942-B Rated 3 / EN50600 Class 3' },
+      { k: '交付与运维模式', v: '数周级部署 (On-Prem)', sub: '客户自有部署 + NVEX 全栈支持 + Mission Control' }
+    ],
+    fiveSegments: [
+      { name: '① Multi-node NVLink (MN-NVL / NVL5)', fabric: '物理网 1：柜内铜缆背板', hw: '9× NVLink Switch Tray (18 芯片/柜)', detail: '单卡 18 链路各连 1 颗 NVSwitch = 1.8 TB/s 双向；由专用 NVIDIA NMX-M 管控与遥测。' },
+      { name: '② Compute InfiniBand Fabric', fabric: '物理网 2：计算 XDR IB 网', hw: 'Quantum-X800 Q3400-RD (144口 800G)', detail: '每 SU 配 8 台 Leaf（4 条 Rail × 每 Rail 2 台 Leaf）+ 2× C-UFM；支持自适应路由 (AR)、SHARP、SHIELD 动态自愈。' },
+      { name: '③ High-Performance Storage (HPS)', fabric: '物理网 3：Spectrum-4 以太网', hw: 'SN5600D (64口 800GbE) · BF3240 口1', detail: '每个计算托盘独享 1 条 400Gbps (/31) RoCEv2 存储专口（不与带内做 Bond 绑定，保障存储延迟绝对可预测）。' },
+      { name: '④ In-Band Management Network', fabric: '物理网 3：Spectrum-4 以太网', hw: 'SN5600D · BF3240 口2 (≥200Gbps)', detail: '独立 Access 链路负责装机、NFS 用户存储、Slurm/K8s 访问、NGC/代码库外联；另配 2× Mgmt Leaf (24×400G)。' },
+      { name: '⑤ Out-of-Band (OOB) & 客户边缘上联', fabric: '物理网 4：独立 IPMI 带外网', hw: 'SN2201 (48×1G铜口) + SN5600 OOB Spine', detail: '物理隔离所有 BMC、BF3 BMC、NVSwitch COMe、Power Brake 与 PDU；通过独立 VXLAN 汇聚，客户边缘推荐 ≥2× 100GbE DR1 + eBGP 宣告带内/带外/BMS 路由。' }
+    ],
+    ibScaleHeaders: ['GPU 总规模', 'SU 数量 (8柜/SU)', '单 SU IB Leaf (Q3400-RD)', 'IB Leaf 总数', 'IB Spine 总数 (两层 Fat-Tree)'],
+    ibScaleRows: [
+      ['576 GPUs (基准)', '1 SU (8 柜)', '8 台 (4 Rail × 2)', '8 台', '0 台 (单 SU 扩展按需配 Spine)'],
+      ['1,152 GPUs', '2 SUs (16 柜)', '8 台', '16 台', '8 台'],
+      ['2,304 GPUs', '4 SUs (32 柜)', '8 台', '32 台', '18 台'],
+      ['4,608 GPUs', '8 SUs (64 柜)', '8 台', '64 台', '36 台'],
+      ['9,216 GPUs', '16 SUs (128 柜)', '8 台', '128 台', '72 台']
+    ],
+    ethScaleHeaders: ['GPU 总规模', 'SU 数量', 'ETH Spines (SN5600D)', 'Compute Leafs (4/SU)', 'Storage Leafs', '最大支持存储带宽', 'Mgmt Leaf + OOB Spine'],
+    ethScaleRows: [
+      ['1,152 GPUs', '2 SUs', '4 台', '8 台', '2 台', '64 × 400GbE (25.6 Tb/s)', '2 + 2'],
+      ['2,304 GPUs', '4 SUs', '8 台', '16 台', '2 台', '128 × 400GbE (51.2 Tb/s)', '2 + 2'],
+      ['4,608 GPUs', '8 SUs', '12 台', '32 台', '4 台', '256 × 400GbE (102.4 Tb/s)', '2 + 2'],
+      ['9,216 GPUs', '16 SUs', '24 台', '64 台', '8 台', '1024 × 400GbE (409.6 Tb/s)', '2 + 2']
+    ],
+    ethNotes: '官方收敛比规范：每个 SN5600 Compute Leaf 经 24 条 400GbE 上联 Spine（1:3 收敛比）；每个 Storage Leaf 经 72 条 400GbE 无阻塞直连；Management Leaf 经 24× 400GbE 连接以保障集群装机与 Home 存储性能。',
+    storageHeaders: ['官方存储吞吐指标 (Table 5)', 'Standard 标准档 (单模态/常驻缓存)', 'Enhanced 增强档 (多模态/十亿~万亿参数重 I/O)'],
+    storageRows: [
+      ['1 SU (8 柜 / 576 GPUs) 聚合系统读', '90 GB/s', '280 GB/s'],
+      ['1 SU (8 柜 / 576 GPUs) 聚合系统写', '45 GB/s', '140 GB/s'],
+      ['4 SUs (32 柜 / 2,304 GPUs) 聚合系统读', '360 GB/s', '1,120 GB/s'],
+      ['4 SUs (32 柜 / 2,304 GPUs) 聚合系统写', '180 GB/s', '560 GB/s']
+    ],
+    storageTiers: [
+      { title: '高性能存储 (HPS · RoCEv2)', points: ['必须选用 DGX SuperPOD 认证存储伙伴的 NVMe 并行文件系统，兼容 Grace 架构', '原生 RoCEv2 RDMA 加速，线性扩展容量与性能，支持非中断在线升级 (NDU)', '利用节点本地 RAM + 本地 4×3.84TB E1.S RAID0 闪存做透明读写缓存，支撑异步 Checkpoint、KV Cache 与 RAG 向量检索'] },
+      { title: '用户与管理存储 (User Storage · NFS)', points: ['挂载在带内以太网 (In-Band Fabric)，最低需 100GbE DR1 接入', '专注高元数据性能与高 IOPS（不同于 HPS 专注大带宽并行 I/O）', '用于 Slurm 用户 Home 目录、Mission Control 高可用共享配置、日志汇集与管理临时空间'] }
+    ],
+    edgeDetails: [
+      '• 客户边缘上联 (Customer Edge)：推荐至少 2× 100GbE DR1 单模光纤，通过独立 VTEP 与客户边界路由器建立 eBGP 对等体（宣告 In-Band、OOB 与 BMS 路由）。',
+      '• 建筑管理系统 (BMS)：机房电力与液冷遥测属于非信任区 (Untrusted Zone)，经由边缘上联与 NVIDIA Mission Control 闭环联动。',
+      '• 独立带外接入：默认配置由最后一对 OOB 交换机充当 “OOB Edge ToR” 直连客户 OOB 网；若无独立 OOB 上联，也可经 SN5600D Spine 做路由泄漏 (Route Leaking) 对接客户边界。'
     ]
   },
 

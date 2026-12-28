@@ -11,7 +11,8 @@ export function renderTopologyWidget(containerEl, initialTab = 'tray') {
     { id: 'cluster', label: '② 双机柜 144-GPU 跨机拓扑' },
     { id: 'nvl4_vs_nvl72', label: '③ NVL4 vs NVL72 对比' },
     { id: 'pcie_cx8', label: '④ CX-8 内置 PCIe6 交换 & GDS' },
-    { id: 'simulator', label: '⑤ 🎬 AI 业务数据流动画' }
+    { id: 'simulator', label: '⑤ 🎬 AI 业务数据流动画' },
+    { id: 'superpod_su', label: '⑥ SuperPOD 1 SU (8柜/576GPU) 五网拓扑' }
   ];
 
   let activeFlow = 'moe'; // 'gds' | 'moe' | 'allreduce' | 'ckpt'
@@ -230,6 +231,86 @@ export function renderTopologyWidget(containerEl, initialTab = 'tray') {
         <text x="490" y="413" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-family="monospace">蓝管 25–45°C 并联进液 · 红管 40–48°C 并联回液 (~255 kW DLC)</text>
 
         <text x="30" y="454" fill="#94a3b8" font-size="11" font-family="monospace">* 双机柜合计：144× B300 GPU · 72× Grace CPU · 2.88 ExaFLOPS FP4 · 41.4 TB HBM3e · 115.2 Tb/s 跨柜带宽。</text>
+      </svg>`;
+    }
+
+    if (id === 'superpod_su') {
+      return `
+      <svg viewBox="0 0 980 465" class="topo-svg" xmlns="http://www.w3.org/2000/svg">
+        <text x="490" y="24" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800">NVIDIA DGX SuperPOD 官方 1 SU (8 柜 / 576 GPU / 1.2 MW) 完整五网架构 (RA Fig. 8, 12, 16)</text>
+        <text x="490" y="42" text-anchor="middle" fill="#94a3b8" font-size="10.5">可沿两层 Fat-Tree 平滑扩至 16 SU = 128 机柜 = 9,216 GPUs (128× IB Leaf + 72× IB Spine)</text>
+
+        <!-- TOP: IB Spine Layer (for 2–16 SUs) -->
+        <rect x="26" y="56" width="510" height="50" rx="8" fill="#091f2b" stroke="#00f5d4" stroke-width="1.6"/>
+        <text x="281" y="76" text-anchor="middle" fill="#00f5d4" font-size="12" font-weight="800">Quantum-X800 IB Spine 层 (多 SU 跨单元扩展: 8 / 18 / 36 / 72 台)</text>
+        <text x="281" y="94" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="monospace">Q3400-RD (144口 800G XDR) · 自适应路由 AR · SHARP · SHIELD 动态自愈</text>
+
+        <!-- TOP RIGHT: Customer Edge + BMS + OOB Spine -->
+        <rect x="556" y="56" width="398" height="50" rx="8" fill="#1e132e" stroke="#a855f7" stroke-width="1.6"/>
+        <text x="755" y="76" text-anchor="middle" fill="#d8b4fe" font-size="11.5" font-weight="800">客户边缘上联 (≥2×100GbE DR1 · eBGP + VTEP)</text>
+        <text x="755" y="94" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="monospace">宣告 In-Band / OOB / 机房 BMS 电力液冷遥测路由</text>
+
+        <!-- MIDDLE LEFT: 1 SU Compute IB Leaf Layer (8x Q3400-RD across 4 Rails) -->
+        <rect x="26" y="130" width="510" height="88" rx="9" fill="#0a241b" stroke="#76b900" stroke-width="1.8"/>
+        <text x="281" y="150" text-anchor="middle" fill="#95e600" font-size="12" font-weight="800">1 SU 计算叶交换层：8× Q3400-RD (4 条 Rail × 每 Rail 2 台 Leaf) + 2× C-UFM</text>
+        ${[0, 1, 2, 3].map((r) => {
+          const rx = 40 + r * 122;
+          return `
+            <rect x="${rx}" y="160" width="112" height="46" rx="6" fill="#102e1a" stroke="#76b900"/>
+            <text x="${rx + 56}" y="179" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">Rail ${r + 1}</text>
+            <text x="${rx + 56}" y="196" text-anchor="middle" fill="#86efac" font-size="9.5" font-family="monospace">2× Q3400-RD</text>
+          `;
+        }).join('')}
+
+        <!-- MIDDLE RIGHT: Spectrum-4 Ethernet Fabric (Storage + In-Band + OOB) -->
+        <rect x="556" y="130" width="398" height="88" rx="9" fill="#12182b" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="755" y="150" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="800">Spectrum-4 SN5600D (64×800G) + SN2201 OOB</text>
+        <rect x="570" y="160" width="118" height="46" rx="6" fill="#1d1130" stroke="#a855f7"/>
+        <text x="629" y="179" text-anchor="middle" fill="#e9d5ff" font-size="10.5" font-weight="800">4× Compute Leaf</text>
+        <text x="629" y="196" text-anchor="middle" fill="#c084fc" font-size="9" font-family="monospace">24×400G (1:3收敛)</text>
+
+        <rect x="696" y="160" width="120" height="46" rx="6" fill="#122838" stroke="#38bdf8"/>
+        <text x="756" y="179" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="800">2+ Storage Leaf</text>
+        <text x="756" y="196" text-anchor="middle" fill="#7dd3fc" font-size="9" font-family="monospace">72×400G 无阻塞</text>
+
+        <rect x="824" y="160" width="118" height="46" rx="6" fill="#182230" stroke="#94a3b8"/>
+        <text x="883" y="179" text-anchor="middle" fill="#f1f5f9" font-size="10.5" font-weight="800">2 Mgmt + 2 OOB</text>
+        <text x="883" y="196" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="monospace">SN2201 VXLAN汇聚</text>
+
+        <!-- Vertical interconnect lines -->
+        <line x1="281" y1="106" x2="281" y2="130" stroke="#00f5d4" stroke-width="2.5"/>
+        <line x1="755" y1="106" x2="755" y2="130" stroke="#a855f7" stroke-width="2.5"/>
+        <line x1="281" y1="218" x2="281" y2="256" stroke="#95e600" stroke-width="3"/>
+        <line x1="629" y1="218" x2="629" y2="256" stroke="#a855f7" stroke-width="2.5"/>
+        <line x1="756" y1="218" x2="756" y2="334" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="883" y1="218" x2="883" y2="334" stroke="#94a3b8" stroke-width="2"/>
+
+        <!-- BOTTOM LEFT: 8x DGX GB300 NVL72 Racks (1 SU = 576 GPUs) -->
+        <rect x="26" y="256" width="630" height="168" rx="10" fill="#0d1b14" stroke="#76b900" stroke-width="2"/>
+        <text x="341" y="278" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">1 Scalable Unit (1 SU) = 8× DGX GB300 NVL72 机柜 (576 GPU · 144 托盘 · 1.2 MW)</text>
+        ${[1, 2, 3, 4, 5, 6, 7, 8].map((rk) => {
+          const x = 40 + (rk - 1) * 76;
+          return `
+            <rect x="${x}" y="290" width="66" height="68" rx="6" fill="#132b1c" stroke="#4d7c0f"/>
+            <text x="${x + 33}" y="313" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">Rack #${rk}</text>
+            <text x="${x + 33}" y="330" text-anchor="middle" fill="#95e600" font-size="9" font-family="monospace">72 B300</text>
+            <text x="${x + 33}" y="346" text-anchor="middle" fill="#fb923c" font-size="8.5" font-family="monospace">130TB/s</text>
+          `;
+        }).join('')}
+
+        <!-- BF3240 Dedicated Port Split Callout inside SU box (RA Figure 16) -->
+        <rect x="40" y="368" width="602" height="44" rx="7" fill="#08121f" stroke="#38bdf8"/>
+        <text x="341" y="387" text-anchor="middle" fill="#7dd3fc" font-size="10.8" font-weight="800">官方 Figure 16 · 每托盘 BlueField-3 (BF3240) 严格分口隔离（不做 Bond 绑定）：</text>
+        <text x="341" y="404" text-anchor="middle" fill="#e2e8f0" font-size="10" font-family="monospace">口1: 专供 400Gbps (/31) RoCEv2 高性能存储 → TOR1 │ 口2: 专供 ≥200Gbps (Access) 带内管理/NFS → TOR2</text>
+
+        <!-- BOTTOM RIGHT: Storage Tiers (HPS + NFS + Management/UFM/NMX-M) -->
+        <rect x="676" y="334" width="278" height="90" rx="9" fill="#161226" stroke="#a855f7" stroke-width="1.8"/>
+        <text x="815" y="356" text-anchor="middle" fill="#e9d5ff" font-size="12" font-weight="800">双层认证存储 &amp; 管控节点</text>
+        <text x="815" y="375" text-anchor="middle" fill="#00f5d4" font-size="10" font-family="monospace">HPS (RoCEv2): 1 SU 90–280 GB/s 读</text>
+        <text x="815" y="392" text-anchor="middle" fill="#c084fc" font-size="10" font-family="monospace">User NFS (≥100G DR1): Home / 日志 / HA</text>
+        <text x="815" y="410" text-anchor="middle" fill="#95e600" font-size="9.5" font-family="monospace">BCM · Run:ai · UFM (IB) · NMX-M (NVL)</text>
+
+        <text x="26" y="450" fill="#94a3b8" font-size="10.5" font-family="monospace">来源：NVIDIA 官方参考架构《dgx-spod-gb300-ra.pdf》(36页) · 1 SU 单柜内 MN-NVL 由 NMX-M 管理，IB 由 UFM Enterprise 管理。</text>
       </svg>`;
     }
 

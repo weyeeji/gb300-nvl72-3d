@@ -1455,6 +1455,19 @@ html, body, #app {
   color: #fff;
 }
 
+.topo-quick-btn.accent-gold {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: rgba(212, 175, 55, 0.5);
+  color: #fde047;
+  margin-bottom: 4px;
+}
+
+.topo-quick-btn.accent-gold:hover {
+  background: rgba(212, 175, 55, 0.28);
+  border-color: #fde047;
+  color: #fff;
+}
+
 /* Animated AI Workload Data-Path Simulator (Diagram 5) */
 .sim-controls {
   display: flex;

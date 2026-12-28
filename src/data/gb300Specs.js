@@ -150,12 +150,12 @@ export const COMPONENT_SPECS = {
     title: 'GB300 1U 计算托盘 & Bianca 主板',
     subtitle: '2× NVIDIA Grace CPU + 4× Blackwell Ultra B300 GPU',
     specs: [
-      { k: '单托盘 GPU', v: '4× Blackwell Ultra B300' },
-      { k: '单托盘 CPU', v: '2× Grace (144 Arm 核)' },
-      { k: 'HBM3e 显存', v: '1.15 TB (4 × 288 GB)' },
-      { k: '横向扩展网络', v: '4× ConnectX-8 (800Gb/s)' },
-      { k: 'DPU & 本地存储', v: 'BlueField-3 + 8× E1.S' },
-      { k: '液冷接口', v: '6× 微通道铜冷板 + 盲插 QD' }
+      { k: '单托盘 GPU / CPU', v: '4× B300 + 2× Grace' },
+      { k: 'HBM3e / LPDDR5X', v: '1.15 TB · 960 GB ECC' },
+      { k: '跨柜计算网', v: '4× ConnectX-8 (800G XDR)' },
+      { k: 'BF-3 双口隔离', v: '400G RoCEv2 + ≥200G带内' },
+      { k: '官方本地存储', v: '4×3.84TB E1.S RAID0 + 1.92TB M.2' },
+      { k: '前/后接口', v: '前LOM/BMC · 后4×NVL+50V+红蓝水口' }
     ],
     desc: '每个 1U 计算托盘内置两块对称布局的 Bianca 高层数 HDI 主板（共 2 颗 Grace CPU 与 4 颗 B300 双芯封装 GPU）。每颗 B300 由两颗满光罩尺寸硅片通过 10 TB/s NV-HBI 桥接，四周环绕 8 颗 12-Hi HBM3e 堆栈（288 GB）。上方覆盖微通道纯铜液冷板与内置红蓝分液管路，前端集成 ConnectX-8 800G SuperNIC 夹层卡与热插拔 E1.S NVMe 固态硬盘。',
     actionLabel: '❖ 打开计算托盘 & 主板精细爆炸图',
@@ -177,11 +177,11 @@ export const COMPONENT_SPECS = {
     subtitle: '9 个中央托盘构建 72 GPU 全互连无阻塞交换域',
     specs: [
       { k: '机柜配置数量', v: '9× 1U (位于 U24–U32)' },
-      { k: '交换芯片', v: '2× 第五代 NVSwitch / 托盘' },
-      { k: '整柜总带宽', v: '130 TB/s 双向聚合带宽' },
-      { k: '单 GPU 带宽', v: '1.8 TB/s (18× NVLink 5)' },
-      { k: 'SHARP 硬件加速', v: '3.6 TFLOPS FP8 集合通信' },
-      { k: '散热方式', v: '双铜冷板盲插直接液冷' }
+      { k: '交换芯片 / 管理', v: '2× NVSwitch 5 · NMX-M 管理' },
+      { k: '整柜总带宽', v: '65单 / 130双 TB/s 双向' },
+      { k: '单 GPU 带宽', v: '900单 / 1,800双 GB/s (18链路)' },
+      { k: '前面板端口 (Fig.6)', v: '2×COMe(NVOS)+BMC+Leak+USB' },
+      { k: '散热与连接', v: '全液冷 · 背部盲插铜缆盒' }
     ],
     desc: '9 个 1U NVLink 交换托盘精准布置在机柜正中央（上方 10 个计算托盘，下方 8 个计算托盘），使背部无源铜缆走线长度最短且均衡。每托盘搭载 2 颗台积电 4NP 工艺第五代 NVSwitch ASIC，支持 NVIDIA SHARP 网内计算加速，实现 72 颗 B300 GPU 如同单颗巨型芯片般的统一内存访问。',
     actionLabel: '⇄ 打开 NVLink 交换托盘爆炸图',
@@ -221,12 +221,12 @@ export const COMPONENT_SPECS = {
     title: '33 kW 1U 直流电源框 (共 8 框)',
     subtitle: '48× 5.5 kW 钛金热插拔电源 · 50V DC 母排供电',
     specs: [
-      { k: '单框额定功率', v: '33 kW (6× 5.5 kW PSU)' },
+      { k: '单框额定功率', v: '33 kW (6× 5.5 kW N冗余)' },
       { k: '整柜配置', v: '8× 1U (上 4 框 + 下 4 框)' },
-      { k: '总装机容量', v: '264 kW (支持 N+N / N+2 冗余)' },
-      { k: '直流母排电压', v: '50V–51V DC 集中供电' },
+      { k: '总装机容量', v: '264 kW · 内置扩容削峰储能' },
+      { k: '前/后管理口', v: '前BMC板 · 后RJ45 Power Brake' },
       { k: '转换效率', v: '>97.5% 80PLUS Titanium' },
-      { k: '输入规格', v: '415V 三相交流输入' }
+      { k: '输入 / 输出', v: '415V 三相 → 50V DC 双区母排' }
     ],
     desc: '为应对 GB300 NVL72 132–142 kW 标称功耗（峰值 155 kW+），机柜上下各布置 4 组 1U 33 kW 高密度电源框。每个电源框可热插拔 6 个 5.5 kW 钛金级 PSU 模块，统一将三相交流电转换为 50V 直流电，经由背部上下双区各 1400A（合共 2,800A）垂直铜母排直接输送至所有计算与交换托盘，消除托盘内部笨重的 AC-DC 转换电路。',
     actionLabel: '⚡ 打开 33kW 电源框爆炸图',
@@ -380,15 +380,15 @@ export const SUBPART_SPECS = {
   },
   part_bf3: {
     category: 'INFRASTRUCTURE DPU & NVME STORAGE',
-    title: 'BlueField-3 DPU & 8× E1.S 热插拔存储',
-    subtitle: '前端 I/O 阵列的硬件卸载引擎与高速本地缓存',
+    title: 'BlueField-3 (BF3240) & 本地 E1.S / M.2 存储',
+    subtitle: '官方 RA 标配分口隔离 (400G RoCEv2 存储 + ≥200G 带内) + 4×3.84TB E1.S RAID0',
     specs: [
-      { k: 'DPU 型号', v: 'NVIDIA BlueField-3 (B3240)' },
-      { k: '前端硬盘位', v: '8× E1.S 热插拔 NVMe SSD' },
-      { k: '系统盘', v: '板载 M.2 NVMe OS SSD' },
-      { k: '管理接口', v: 'RJ-45 BMC / Micro-USB UART' }
+      { k: 'DPU 型号与分口', v: 'BF3240 (口1 400G存储 / 口2 ≥200G带内)' },
+      { k: 'DGX 标配存储', v: '4× 3.84TB E1.S (RAID0) 本地缓存' },
+      { k: '系统盘 (OS)', v: '1× 1.92TB M.2 NVMe (连 CPU 1)' },
+      { k: '管理接口 (Fig.3)', v: 'BlueField BMC + 主板 BMC + LOM NIC' }
     ],
-    desc: '托盘前端集成 1 颗 BlueField-3 DPU 处理东西向安全加密与存储虚拟化，并排布 8 个 E1.S 热插拔 NVMe 固态硬盘用于 Checkpoint 极速保存与训练数据集本地缓存，前端高速双转子风扇为光模块与 SSD 提供辅助风冷。'
+    desc: '按官方 DGX SuperPOD RA（Figure 3 & 16）标配：每托盘配 1 颗双口 BlueField-3 BF3240，其中端口 1 专供 400Gbps (/31) RoCEv2 高性能存储网、端口 2 专供 ≥200Gbps (Access) 带内管理/NFS 网（不混用绑定确保延迟可预测）；前端配 4× 3.84TB E1.S NVMe RAID0（OEM 机箱最高支持 8 槽）与 1× 1.92TB M.2 OS 系统盘。'
   },
   part_nvlink_conn: {
     category: 'BLIND-MATE INTERCONNECT & POWER',

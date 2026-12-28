@@ -82,13 +82,13 @@ export const PART_GUIDE = {
     deep: 'ConnectX-8 淘汰了传统主板上的独立 Broadcom PCIe 交换芯片，直接支持 GPUDirect RDMA（网卡直写 HBM3e）、GPUDirect Storage（E1.S 固态硬盘直读进 HBM3e）以及硬件 SHARP v4 与线速加密。'
   },
   part_bf3: {
-    plain: '专职跑腿的“基础设施协处理器 + 本地高速硬盘阵”：把加密、防火墙、存储读写等杂活从主 CPU 剥离出去，8 块 E1.S 固态盘就近缓存训练数据和 Checkpoint。',
+    plain: '官方标配 1 颗双口 BlueField-3 (BF3240) 把存储与管理彻底分口隔离（口1 专跑 400G 存储、口2 专跑 ≥200G 带内），配 4×3.84TB E1.S RAID0 本地缓存盘与 1.92TB M.2 系统盘。',
     flow: [
-      { t: '8× E1.S NVMe', c: '#facc15' },
-      { t: 'BlueField-3 (400G×2)', c: '#a855f7' },
-      { t: 'Spectrum-X 存储网', c: '#c084fc' }
+      { t: '4×3.84TB E1.S RAID0', c: '#facc15' },
+      { t: 'BF3240 (400G+200G)', c: '#a855f7' },
+      { t: 'RoCEv2 存储 / 带内分离', c: '#c084fc' }
     ],
-    deep: 'BlueField-3 B3240 集成双口 400G 网络与 Arm 卸载核心，负责南北向安全隔离、VPC 虚拟化与并行存储卸载；前端 8 个热插拔 E1.S (PCIe Gen5 x4) 分组挂在两颗 CPU/CX-8 域下，另配 1 块内部 M.2 OS 系统盘。'
+    deep: '按官方 DGX SuperPOD RA Figure 16 规范，BF3240 口 1（/31 路由）专连 TOR1 存储叶交换机跑 RoCEv2，口 2（Access）专连 TOR2 带内交换机跑 NFS/Slurm/NGC（绝不做 Bond 绑定以免干扰 RoCE 存储延迟）；另配 1× 1.92TB M.2 OS 盘与 BlueField BMC。'
   },
   part_nvlink_conn: {
     plain: '托盘屁股上的“一推即连盲插插头”：把数据、50V 大电流电力和液冷接口全做在尾部，换故障节点就像换游戏卡带一样“拔旧推新”几分钟搞定。',
@@ -106,7 +106,7 @@ export const PART_GUIDE = {
       { t: '9× 交换托盘 (18芯片)', c: '#facc15' },
       { t: '下8 计算托盘', c: '#76b900' }
     ],
-    deep: '每托盘搭载 2 颗第 5 代 NVSwitch ASIC（单颗 500 亿晶体管、72 口 × 100 GB/s 双向 = 7.2 TB/s），18 颗芯片组成全机柜 129.6 TB/s（≈130 TB/s）无阻塞交换网，并内置 SHARP v4 网内归约引擎。'
+    deep: '每托盘搭载 2 颗第 5 代 NVSwitch ASIC（单颗 500 亿晶体管、72 口 × 100 GB/s 双向 = 7.2 TB/s），18 颗芯片组成全机柜 129.6 TB/s（≈130 TB/s）无阻塞交换网；前面板配 2× COMe RJ45 (NVOS)、BMC、Leak Detection 与 ConsoleSerial 口，由专用 NVIDIA NMX-M 统一管控与遥测。'
   },
   sw_asic: {
     plain: '专门负责“指挥交通 + 顺手做加法”的交换芯片：单颗就有 500 亿晶体管，不仅高速转发数据，还能在芯片里直接把 72 张卡的梯度加总好再发回去（SHARP v4）。',
@@ -187,7 +187,7 @@ export const PART_GUIDE = {
       { t: '48× 5.5kW 钛金 PSU', c: '#facc15' },
       { t: '50V DC 双区母排', c: '#95e600' }
     ],
-    deep: '总装机容量达 264 kW（8 × 33 kW），为 132–142 kW 标称负载提供充裕的 N+N / N+2 冗余；取消每台服务器独立电源后，大幅提高空间利用率与整机转换效率。'
+    deep: '总装机容量达 264 kW（8 × 33 kW，N 冗余），内置扩容储能平抑机房供电峰值；前面板配 Power Management Board & BMC 口，尾部配一组 RJ45 接口支持 Power Brake（功率刹车紧急降频）与 OOB 带外管控。'
   },
   psu_modules: {
     plain: '每框前面可单手拔插的 6 块“5.5 kW 钛金电源砖”，坏了哪块直接抽出来换新，整台超级计算机连一毫秒都不会断电。',
@@ -411,9 +411,9 @@ export const MASTER_ROADMAP = [
     step: '06',
     level: '集群大师',
     levelColor: '#a855f7',
-    title: '两台 / 百台怎么连？144-GPU 双柜互联与 AI 工厂软件栈',
-    summary: '两台机柜共 144 个 800G 光口，只需 1 台 4U Q3400（或 2 台 2U Q3200）插 72 根 Y 型线或 144 根 MPO 光纤即可 1-Hop 无阻塞互联（不需要 Spine！），配合 In-Row CDU 红蓝并联液冷与 Dynamo / TensorRT-LLM 跑满 AI 工厂。',
-    keyFacts: ['实插 72 Y线或 144 MPO (非 288 根)', '跨柜 57.6单 / 115.2双 Tb/s (免 Spine)', 'In-Row CDU 必须并联供回液'],
+    title: '两台到 128 台怎么建 AI 工厂？双柜互联 & 官方 SuperPOD (1–16 SU)',
+    summary: '两台机柜用 1× Q3400（72 Y线/144 MPO）即可 1-Hop 无阻塞互联；而按官方 DGX SuperPOD RA，标准积木 1 SU = 8 台机柜（576 GPU / 1.2 MW，8× Q3400-RD + 4× SN5600D），沿两层 Fat-Tree 可平滑扩至 16 SU（128 柜 / 9,216 GPU），配合 5 层 Mission Control + Run:ai 闭环自治！',
+    keyFacts: ['1 SU = 8 柜 · 576 GPU · 1.2 MW', '最大 16 SU = 128 柜 · 9,216 GPU', '5 层 Mission Control + Run:ai + UFM/NMX-M'],
     jumpLabel: '👉 去 3D 看双机柜 144-GPU 互联',
     jumpAction: { mode: 'dual', explode: 0.35, bandwidth: true }
   }
