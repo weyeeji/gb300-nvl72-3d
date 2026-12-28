@@ -1,14 +1,15 @@
 import { ENCYCLOPEDIA_TABS, ENCYCLOPEDIA_DATA } from '../data/gb300Encyclopedia.js';
+import { MASTER_ROADMAP, JARGON_DECODER } from '../data/learningGuide.js';
 import { renderTopologyWidget } from './topologyDiagrams.js';
 
-export function initEncyclopediaModal() {
+export function initEncyclopediaModal(onJump3D) {
   const modal = document.getElementById('specs-modal');
   const openBtns = document.querySelectorAll('[data-open-specs]');
   const closeBtn = document.getElementById('close-specs-modal');
   const tabsBar = document.getElementById('specs-modal-tabs');
   const contentEl = document.getElementById('specs-modal-content');
 
-  let activeTab = 'compute';
+  let activeTab = 'guide';
 
   function renderTabs() {
     tabsBar.innerHTML = '';
@@ -26,6 +27,52 @@ export function initEncyclopediaModal() {
   }
 
   function renderContent() {
+    if (activeTab === 'guide') {
+      contentEl.innerHTML = `
+        <p class="enc-intro">不管你是第一次听说 AI 算力机柜的小白，还是准备做选型和机房规划的架构师，按下面 <strong>6 个循序渐进的关卡</strong> 边看 3D 拆解边读通俗原理解析，10 分钟即可从零贯通整台 NVIDIA GB300 NVL72。</p>
+        <div class="enc-section-label">一、6 步通关路线图（点击每步按钮直接联动跳转 3D 现场视角）</div>
+        <div class="roadmap-grid">
+          ${MASTER_ROADMAP.map((stage, idx) => `
+            <div class="roadmap-card">
+              <div class="rm-top">
+                <span class="rm-step">STEP ${stage.step}</span>
+                <span class="rm-level" style="color:${stage.levelColor};border-color:${stage.levelColor}55;background:${stage.levelColor}18">${stage.level}</span>
+              </div>
+              <h3>${stage.title}</h3>
+              <p class="rm-summary">${stage.summary}</p>
+              <div class="rm-facts">
+                ${stage.keyFacts.map((f) => `<span class="rm-fact-pill">${f}</span>`).join('')}
+              </div>
+              <button class="rm-jump-btn" data-roadmap-idx="${idx}">${stage.jumpLabel}</button>
+            </div>`).join('')}
+        </div>
+
+        <div class="enc-section-label" style="margin-top:20px">二、AI 硬件高频黑话一秒翻译（小白防劝退辞典）</div>
+        <div class="jargon-grid">
+          ${JARGON_DECODER.map((j) => `
+            <div class="jargon-card">
+              <div class="jargon-term">${j.term}</div>
+              <div class="jargon-plain">${j.plain}</div>
+            </div>`).join('')}
+        </div>
+      `;
+      contentEl.querySelectorAll('[data-roadmap-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const stage = MASTER_ROADMAP[Number(btn.dataset.roadmapIdx)];
+          if (!stage) return;
+          if (stage.jumpAction.modalTab) {
+            activeTab = stage.jumpAction.modalTab;
+            renderTabs();
+            renderContent();
+          } else {
+            close();
+            if (onJump3D) onJump3D(stage.jumpAction);
+          }
+        });
+      });
+      return;
+    }
+
     const d = ENCYCLOPEDIA_DATA[activeTab];
     if (!d) return;
 

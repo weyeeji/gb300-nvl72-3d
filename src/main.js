@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 import { RACK_HIERARCHY, COMPONENT_SPECS, SUBPART_SPECS } from './data/gb300Specs.js';
+import { PART_GUIDE } from './data/learningGuide.js';
 import { createMaterials } from './utils/materials.js';
 import { BandwidthOverlay } from './utils/bandwidthOverlay.js';
 import { initEncyclopediaModal } from './utils/encyclopediaModal.js';
@@ -120,9 +121,23 @@ const selectionHelper = new THREE.Box3Helper(selectionBox, 0x95e600);
 selectionHelper.visible = false;
 scene.add(selectionHelper);
 
-// 3D Interconnect Bandwidth Overlay + Official Encyclopedia Modal
+// 3D Interconnect Bandwidth Overlay + Official Encyclopedia Modal (with live 3D tour jumps!)
 const bandwidthOverlay = new BandwidthOverlay(scene, bandwidthLayer);
-const encyclopediaModal = initEncyclopediaModal();
+const encyclopediaModal = initEncyclopediaModal((action) => {
+  if (action.mode) switchMode(action.mode);
+  if (typeof action.explode === 'number') setExplodeTarget(action.explode);
+  if (typeof action.bandwidth === 'boolean') {
+    toggleBandwidth.checked = action.bandwidth;
+    bandwidthOverlay.setEnabled(action.bandwidth);
+    if (action.bandwidth) {
+      calloutsEnabled = false;
+      toggleCallouts.checked = false;
+    } else {
+      calloutsEnabled = true;
+      toggleCallouts.checked = true;
+    }
+  }
+});
 
 // =============================================================================
 // 3. APP STATE & CAMERA ANIMATION
@@ -253,7 +268,12 @@ function renderLeftList() {
 }
 
 function renderInspector(specKey) {
-  const data = SUBPART_SPECS[specKey] || COMPONENT_SPECS[specKey] || COMPONENT_SPECS[MODE_ROOT_SPEC[currentMode]];
+  const resolvedKey = SUBPART_SPECS[specKey]
+    ? specKey
+    : COMPONENT_SPECS[specKey]
+      ? specKey
+      : MODE_ROOT_SPEC[currentMode];
+  const data = SUBPART_SPECS[resolvedKey] || COMPONENT_SPECS[resolvedKey];
   if (!data) return;
 
   inspCategory.textContent = data.category;
@@ -270,7 +290,34 @@ function renderInspector(specKey) {
     )
     .join('');
 
-  inspDesc.textContent = data.desc;
+  // Structured 3-tier explanation: 💡 Plain Beginner Analogy + Visual Micro-Flow + Collapsible 🔬 Master Deep-Dive
+  const guide = PART_GUIDE[resolvedKey];
+  if (guide) {
+    const flowHtml = (guide.flow || [])
+      .map(
+        (node, i) => `
+        <span class="mf-node" style="border-color:${node.c}88;color:${node.c};background:${node.c}16">${node.t}</span>
+        ${i < guide.flow.length - 1 ? '<span class="mf-arrow">→</span>' : ''}`
+      )
+      .join('');
+
+    inspDesc.innerHTML = `
+      <div class="tier-plain">
+        <div class="tier-label">💡 一句秒懂 · 小白视角</div>
+        <div class="tier-text">${guide.plain}</div>
+      </div>
+      ${flowHtml ? `<div class="micro-flow">${flowHtml}</div>` : ''}
+      <details class="tier-deep">
+        <summary>🔬 展开硬核工程原理 · 架构师视角</summary>
+        <div class="tier-deep-body">
+          <p>${guide.deep}</p>
+          ${data.desc && data.desc !== guide.deep ? `<p style="margin-top:6px;color:#94a3b8">${data.desc}</p>` : ''}
+        </div>
+      </details>
+    `;
+  } else {
+    inspDesc.textContent = data.desc;
+  }
 
   // Subparts list in right panel
   const rootSpec = COMPONENT_SPECS[MODE_ROOT_SPEC[currentMode]];

@@ -352,6 +352,7 @@ export const BANDWIDTH_LINKS = {
 // Verified against NVIDIA / HPE / Supermicro / Lenovo public datasheets
 // =============================================================================
 export const ENCYCLOPEDIA_TABS = [
+  { id: 'guide', label: '🎓 从零到大师导览' },
   { id: 'compute', label: '⚡ 算力与 AI 性能' },
   { id: 'silicon', label: '❖ B300 & Grace 芯片' },
   { id: 'bandwidth', label: '⇄ 互联带宽 & 拓扑图' },
