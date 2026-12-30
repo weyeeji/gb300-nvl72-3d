@@ -1,49 +1,26 @@
-# NVIDIA GB300 NVL72 — 3D 机柜、Bianca 主板与双机柜互联交互系统
+# AI 算力硬件 3D 拆解博物馆 (4 大旗舰平台交互百科)
 
-基于 **Three.js (WebGL2 PBR)** + **Vite** 打造的网页版 **NVIDIA GB300 NVL72 (Blackwell Ultra)** 3D 硬件可视化与爆炸图交互系统，参考公开官方工程规格建模。
+在线访问 (GitHub Pages): **https://weyeeji.github.io/gb300-nvl72-3d/**
 
-🌐 **在线体验 (GitHub Pages)**：https://weyeeji.github.io/gb300-nvl72-3d/
+一个基于 **Three.js (WebGL2 PBR) + Vite** 打造的纯前端交互式 AI 硬件 3D 学习与拆解平台，涵盖 **NVIDIA Blackwell** 与 **华为昇腾 Ascend** 两大阵营最具代表性的 4 款算力设备（含 2 款超节点 + 2 款 8 卡纯风冷服务器），全部规格均依据官方技术文档与公开架构白皮书严格核验，**严格区分单向/双向带宽、字节 (`B/s`) 与比特 (`b/s`)、稠密/稀疏算力**。
 
----
+## 涵盖四大旗舰平台
 
-## 核心特性
+1. **首页总览 (`index.html`)**
+   - 4 大平台卡片对比、交互式尺度可视化（HBM 显存池 / BF16 稠密算力 / Scale-Up 卡数 / 功耗）、17 维全参数横向对比矩阵与小白→架构师 4 步学习路径。
+2. **NVIDIA GB300 NVL72 (`gb300.html`) — 48U 72卡液冷超节点**
+   - 48U 整柜、双机柜 144-GPU 互联、Bianca 计算主板、NVLink 5 交换托盘、800G ConnectX-8 / BlueField-3 网卡、132–142 kW 液冷散热与 10 大官方百科标签页（完整覆盖官方 36 页 Reference Architecture）。
+3. **NVIDIA DGX B200 (`dgx-b200.html`) — 10U 8卡风冷旗舰**
+   - 10U 整机、HGX B200 8卡底板（2× NVSwitch 5 · 14.4 TB/s 双向）、双路 Intel Xeon 8570 + 32× DDR5 + 8× 400G ConnectX-7 + 2× BlueField-3、5× 双转子风冷与 6× 3.3 kW (5+1) 电源。
+4. **华为 CloudMatrix 384 / Atlas 900 A3 SuperPoD (`cloudmatrix-384.html`) — 16柜全光超节点**
+   - 12 液冷计算柜 + 4 风冷灵衢 UB 光交换柜全景、单座 47U 计算柜 (32× 昇腾 910C + 16× 鲲鹏 920)、8卡 910C 节点爆炸图、UB 全光交换柜（6,912× 400G LPO 硅光、49.2 TB HBM、~300 PF BF16、~559 kW 混合散热）。
+5. **华为 昇腾 950DT 8卡风冷服务器 / Atlas 650E (`ascend-950dt.html`) — 14U VCE 纯风冷旗舰**
+   - 14U 抽屉式纯风冷整机、8卡 昇腾 950DT 灵衢 UB 2.0 主板（13.4 TB/s 双向、4.0 TB/s/卡 HBM，透明并列 650E 实机 96GB 版与架构满血 144GB HiZQ 2.0 版 + 950PR 对比）、双路 鲲鹏 950 (192核) + 6× 3.0 kW AC/HVDC 电源、以及**双机 16卡无交换机 UB 2.0 直连视图**。
 
-### 1. 48U MGX 整机柜 3D 模型 (`整机柜 48U`)
-- 真实物理比例 (`2495 × 600 × 1068 mm`) 与 48U 垂直排布：
-  - **U47–U48**：2× NVIDIA SN2201 带外管理交换机
-  - **U43–U46 / U12–U15**：8× 1U 33 kW 直流电源框（48× 5.5 kW 钛金热插拔 PSU）
-  - **U33–U42 (上 10) + U16–U23 (下 8)**：18× 1U GB300 计算托盘（72× B300 GPU + 36× Grace CPU）
-  - **U24–U32 (中央)**：9× 1U NVLink 5 交换托盘（18× 第五代 NVSwitch，130 TB/s 全互连域）
-  - **U08–U11 & U01–U07**：BBU / 超级电容瞬态削峰框（~65 J/GPU）与底部液冷 CDU 接口
-- 背部完整呈现 **5,184 根双轴无源铜缆背板盒 (`72 GPU × 18 链路 × 4 对铜缆`)**、**50V DC 上下双区 2,800A (各 1400A) 垂直母排**、**左侧蓝色进液 / 右侧红色回液分水器**与实时流场动画。
-
-### 2. 双机柜 144-GPU 集群互联 (`双机柜互联 144-GPU`)
-- 完整演示两台 GB300 NVL72 的 **Middle-of-Row (MoR)** 集群互联四大物理通路：
-  - **计算网络 (Scale-Out)**：顶部光纤桥架 + **1× Quantum-X800 Q3400 (144口) 或 2× Q3200 (4×36口)**，实插 **72 根 1拖2 Y型分支线或 144 根单口 MPO 光纤**（跨柜对传 **57.6 Tb/s 单向 / 115.2 Tb/s 双向**，免 Spine 层）
-  - **存储与管理**：36× 双口 **BlueField-3 DPU**（72× 400G = 28.8 Tb/s 单向）连至 **Spectrum-X SN5600** + 顶部 4 根 SN2201 管理上联
-  - **液冷并联**：旁侧 **600kW+ In-Row CDU** 经背部红蓝主干管与独立隔离球阀**并联**供回液（~255 kW DLC）
-  - **冗余供电**：顶部 **A+B 双路 415V 三相封闭母线槽**（~284 kW 额定 / 310 kW 峰值）
-
-### 3. 3D 互联带宽图谱 & 7 标签官方全景参数手册
-- **⚡ 互联带宽图谱 (BW)**：一键在 3D 模型上叠加发光曲线与单/双向带宽标注。
-- **🗺️ 2D 矢量拓扑原理图**：内置 NVL72 单托盘芯片拓扑、双机柜跨机拓扑、以及 **NVL4 (300/450/600 GB/s*) vs NVL72 (450/900/1,800 GB/s*)** 并排对比框图。
-- **📊 官方全景手册 (7 标签)**：涵盖单卡/整柜/双柜 FP4–FP64 算力（单柜 1.08 EF 稠密 / 1.44 EF 稀疏）、B300 与 Grace 芯片细节（480GB LPDDR5X @ 384 GB/s）、全域单/双向带宽、142 kW 供电拆解、90% 液冷散热（25–45°C / 59–177 LPM）、GB200 vs GB300 对比，以及 48U 逐层 U 位解剖、5,184 铜缆数学推导与 NVIDIA Dynamo / TensorRT-LLM / Mission Control 软件栈。
-
-### 3. 核心部件精细爆炸图（点击即拆解）
-- **GB300 1U 计算托盘 & 双 Bianca 主板**：半透明顶盖、6 组微通道纯铜液冷板与内置红蓝管路、双 24 层 HDI Bianca 主板、**4× Blackwell Ultra B300 双光罩硅片 GPU（8× HBM3e = 288GB/GPU）**、**2× Grace 72 核 CPU + LPDDR5X**、**4× ConnectX-8 800G SuperNIC**、**BlueField-3 DPU + 8× E1.S NVMe SSD**、尾部 NVLink 5 盲插接口与 50V 直流电源夹。
-- 独立精细爆炸视图：**NVLink 5 交换托盘**、**铜缆背板盒**、**33 kW 电源框**、**红蓝液冷分水器与 BBU 电容框**。
-
----
-
-## 本地运行
+## 本地运行与构建
 
 ```bash
 npm install
-npm run dev
-```
-
-生产构建：
-
-```bash
-npm run build
+npm run dev      # 启动本地开发服务器 http://localhost:5173/
+npm run build    # 构建全部 5 个多页面入口到 dist/
 ```

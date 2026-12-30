@@ -264,6 +264,52 @@ export function createBadgeTexture(text, subText = 'GB300 NVL72', accent = '#76b
   return tex;
 }
 
+export function createCustomChipTexture(brand, title, line1, line2, accent = '#76b900', metallic = true) {
+  const { canvas, ctx } = makeCanvas(512, 512);
+  const grad = ctx.createLinearGradient(0, 0, 512, 512);
+  if (metallic) {
+    grad.addColorStop(0, '#cfd6df');
+    grad.addColorStop(0.5, '#9ea8b5');
+    grad.addColorStop(1, '#c3ccd6');
+  } else {
+    grad.addColorStop(0, '#101828');
+    grad.addColorStop(0.5, '#1d2b40');
+    grad.addColorStop(1, '#0d1422');
+  }
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 512, 512);
+
+  ctx.strokeStyle = metallic ? '#5a6573' : accent;
+  ctx.lineWidth = 10;
+  ctx.strokeRect(24, 24, 464, 464);
+
+  ctx.fillStyle = accent;
+  ctx.beginPath();
+  ctx.moveTo(42, 42); ctx.lineTo(90, 42); ctx.lineTo(42, 90);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = metallic ? '#1e293b' : '#e2e8f0';
+  ctx.font = 'bold 34px sans-serif';
+  ctx.fillText(brand, 256, 178);
+
+  ctx.fillStyle = metallic ? '#0f172a' : accent;
+  ctx.font = 'bold 46px sans-serif';
+  ctx.fillText(title, 256, 248);
+
+  ctx.fillStyle = metallic ? '#334155' : '#cbd5e1';
+  ctx.font = '600 22px monospace';
+  ctx.fillText(line1, 256, 315);
+  ctx.font = '18px monospace';
+  ctx.fillText(line2, 256, 355);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+
 export function createMaterials() {
   const pcbTex = createPCBTexture();
   const graceTex = createGraceChipTexture();

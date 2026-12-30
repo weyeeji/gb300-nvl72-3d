@@ -3,220 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NVIDIA GB300 NVL72 — 3D 机柜与主板爆炸图交互系统</title>
-  <link rel="stylesheet" href="/src/style.css" />
+  <title>AI 算力硬件 3D 拆解博物馆 — GB300 NVL72 · DGX B200 · CloudMatrix 384 · 昇腾 950DT</title>
+  <link rel="stylesheet" href="/src/portal.css" />
 </head>
 <body>
-  <div id="app">
-    <!-- 3D WebGL Canvas Container -->
-    <div id="canvas-container"></div>
-
-    <!-- 3D Projected Callout Pins Layer -->
-    <div id="callouts-layer"></div>
-
-    <!-- 3D Projected Interconnect Bandwidth Badges Layer -->
-    <div id="bandwidth-layer"></div>
-
-    <!-- Hover Tooltip -->
-    <div id="hover-tooltip" class="hidden"></div>
-
-    <!-- Top Header Bar -->
-    <header class="top-bar">
-      <div class="brand-block">
-        <div class="nv-badge">
-          <span class="nv-dot"></span>
-          <span>NVIDIA BLACKWELL ULTRA</span>
-        </div>
-        <div class="brand-title">
-          <h1>GB300 NVL72</h1>
-          <span class="brand-sub">48U 全液冷机柜 &amp; Bianca 主板 3D 交互爆炸图</span>
+  <header class="portal-nav">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="brand-cube">◆</span>
+        <div>
+          <div class="nav-kicker">AI INFRASTRUCTURE 3D HARDWARE MUSEUM</div>
+          <div class="nav-title">四大旗舰 AI 算力硬件交互拆解百科</div>
         </div>
       </div>
 
-      <nav class="mode-tabs" id="mode-tabs">
-        <button class="mode-tab active" data-mode="rack">
-          <span class="tab-icon">▤</span> 整机柜 48U
-        </button>
-        <button class="mode-tab" data-mode="dual">
-          <span class="tab-icon">☍</span> 双机柜互联 144-GPU
-        </button>
-        <button class="mode-tab" data-mode="compute">
-          <span class="tab-icon">❖</span> 计算托盘 / 主板
-        </button>
-        <button class="mode-tab" data-mode="switch">
-          <span class="tab-icon">⇄</span> NVLink 交换托盘
-        </button>
-        <button class="mode-tab" data-mode="cartridge">
-          <span class="tab-icon">≋</span> 铜缆背板盒
-        </button>
-        <button class="mode-tab" data-mode="power">
-          <span class="tab-icon">⚡</span> 33kW 电源框
-        </button>
-        <button class="mode-tab" data-mode="cooling">
-          <span class="tab-icon">❄</span> 液冷与备电
-        </button>
+      <nav class="nav-links">
+        <a href="#platforms" class="nav-link active">四大平台 3D 入口</a>
+        <a href="#visual-bench" class="nav-link">核心指标可视化</a>
+        <a href="#compare-matrix" class="nav-link">17 维官方参数横评</a>
+        <a href="#learning-path" class="nav-link">小白→大师学习路径</a>
       </nav>
 
-      <div class="top-right-group">
-        <div class="top-metrics">
-          <div class="metric-pill"><span class="m-val">72</span><span class="m-lbl">B300 GPU</span></div>
-          <div class="metric-pill"><span class="m-val">36</span><span class="m-lbl">Grace CPU</span></div>
-          <div class="metric-pill"><span class="m-val">1.44 EF</span><span class="m-lbl">FP4 算力</span></div>
-          <div class="metric-pill"><span class="m-val">20.7 TB</span><span class="m-lbl">HBM3e</span></div>
-          <div class="metric-pill accent"><span class="m-val">142 kW</span><span class="m-lbl">90% 液冷</span></div>
-        </div>
-        <button class="specs-trigger-btn guide-btn" data-open-specs="guide" title="从零到硬件大师 6 步交互式导览与黑话翻译">
-          <span>🎓</span> 新手导览
-        </button>
-        <button class="specs-trigger-btn" data-open-specs="compute" title="查看官方完整参数、算力、功耗与散热手册">
-          <span>📊</span> 参数手册
-        </button>
-      </div>
-    </header>
-
-    <!-- Left Control Panel -->
-    <aside class="panel panel-left">
-      <div class="panel-section">
-        <div class="section-header">
-          <span class="section-title">爆炸视图控制 · EXPLODE</span>
-          <span class="explode-value" id="explode-pct">0%</span>
-        </div>
-        <input type="range" id="explode-slider" min="0" max="100" value="0" step="1" class="nv-slider" />
-        <div class="preset-row">
-          <button class="chip-btn active" data-explode="0">装配 0%</button>
-          <button class="chip-btn" data-explode="50">半展开 50%</button>
-          <button class="chip-btn" data-explode="100">全爆炸 100%</button>
-        </div>
-      </div>
-
-      <div class="panel-section">
-        <div class="section-header">
-          <span class="section-title">可视化图层 · OVERLAYS</span>
-        </div>
-        <div class="toggle-grid">
-          <label class="toggle-item highlight-toggle">
-            <input type="checkbox" id="toggle-bandwidth" />
-            <span class="toggle-box"></span>
-            <span class="toggle-text">⚡ 互联带宽图谱 <em class="tag-new">BW</em></span>
-          </label>
-          <div class="bw-filter-bar" id="bw-filter-bar">
-            <button class="bw-fbtn active" data-bw-filter="all">全部</button>
-            <button class="bw-fbtn" data-bw-filter="nvlink">NVLink</button>
-            <button class="bw-fbtn" data-bw-filter="network">CX-8/PCIe</button>
-            <button class="bw-fbtn" data-bw-filter="memory">内存/C2C</button>
-            <button class="bw-fbtn" data-bw-filter="power">供电/液冷</button>
-          </div>
-          <div class="quick-doc-row">
-            <button class="topo-quick-btn" data-open-specs="bandwidth" title="打开 6 套交互式 2D 矢量拓扑原理图与数据流动画">
-              🗺️ 拓扑 &amp; 数据流
-            </button>
-            <button class="topo-quick-btn accent-purple" data-open-specs="protocols" title="深入查看 ConnectX-8、PCIe Gen6、NVLink 5 协议与 B300 引擎">
-              🔌 CX-8 / PCIe 6
-            </button>
-          </div>
-          <button class="topo-quick-btn accent-gold" data-open-specs="superpod" title="完整覆盖官方 dgx-spod-gb300-ra.pdf (1–16 SU / 9,216 GPU / 五网 / Mission Control)">
-            🏢 官方 SuperPOD RA (1–16 SU)
-          </button>
-          <label class="toggle-item">
-            <input type="checkbox" id="toggle-xray" />
-            <span class="toggle-box"></span>
-            <span class="toggle-text">机架透视 X-Ray</span>
-          </label>
-          <label class="toggle-item">
-            <input type="checkbox" id="toggle-coolant" checked />
-            <span class="toggle-box"></span>
-            <span class="toggle-text">液冷流场模拟</span>
-          </label>
-          <label class="toggle-item">
-            <input type="checkbox" id="toggle-nvlink" checked />
-            <span class="toggle-box"></span>
-            <span class="toggle-text">NVLink 信号流</span>
-          </label>
-          <label class="toggle-item">
-            <input type="checkbox" id="toggle-callouts" checked />
-            <span class="toggle-box"></span>
-            <span class="toggle-text">3D 结构标注</span>
-          </label>
-          <label class="toggle-item">
-            <input type="checkbox" id="toggle-autorotate" />
-            <span class="toggle-box"></span>
-            <span class="toggle-text">自动巡展旋转</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="panel-section nav-section">
-        <div class="section-header">
-          <span class="section-title" id="left-list-title">48U 机柜架构层级</span>
-        </div>
-        <div class="hierarchy-list" id="hierarchy-list">
-          <!-- Populated dynamically by JS -->
-        </div>
-      </div>
-    </aside>
-
-    <!-- Right Inspector Panel -->
-    <aside class="panel panel-right" id="inspector-panel">
-      <div class="inspector-header">
-        <div>
-          <div class="insp-badge" id="insp-category">MGX 48U RACK</div>
-          <h2 id="insp-title">NVIDIA GB300 NVL72 整机柜</h2>
-          <p class="insp-subtitle" id="insp-subtitle">Exascale-Class 液冷 AI 超级计算机机柜</p>
-        </div>
-      </div>
-
-      <div class="inspector-body">
-        <div class="spec-grid" id="insp-specs">
-          <!-- Populated dynamically -->
-        </div>
-
-        <div class="insp-desc" id="insp-desc">
-          <!-- Populated dynamically -->
-        </div>
-
-        <div class="insp-subparts-wrap" id="insp-subparts-wrap">
-          <div class="section-title" style="margin-bottom: 8px;">点击高亮核心组件 · SUB-ASSEMBLIES</div>
-          <div class="subparts-list" id="insp-subparts"></div>
-        </div>
-      </div>
-
-      <div class="inspector-footer" id="insp-actions">
-        <!-- Dynamic CTA button -->
-      </div>
-    </aside>
-
-    <!-- Bottom Camera Toolbar -->
-    <footer class="bottom-bar">
-      <div class="cam-controls">
-        <button class="cam-btn" data-cam="front">正视图 Front</button>
-        <button class="cam-btn" data-cam="rear">背面铜缆 Rear Spine</button>
-        <button class="cam-btn active" data-cam="iso">轴测视角 3/4 Iso</button>
-        <button class="cam-btn" data-cam="side">侧面液冷 Side</button>
-        <button class="cam-btn" data-cam="top">俯视图 Top</button>
-        <span class="divider"></span>
-        <button class="cam-btn highlight" id="btn-reset-view">↺ 重置视角</button>
-      </div>
-      <div class="hint-text">
-        <span>左键旋转</span> · <span>右键平移</span> · <span>滚轮缩放</span> · <span>单击选中部件 / 双击进入细节爆炸图</span>
-      </div>
-    </footer>
-    <!-- Official Full Specs / Compute / Power / Thermal Encyclopedia Modal -->
-    <div id="specs-modal" class="modal-backdrop hidden">
-      <div class="modal-window">
-        <div class="modal-header">
-          <div>
-            <div class="insp-badge">OFFICIAL ENGINEERING REFERENCE · BLACKWELL ULTRA</div>
-            <h2>NVIDIA GB300 NVL72 全景技术参数手册</h2>
-            <p class="modal-sub">完整涵盖单卡 B300 / Grace CPU、FP4–FP64 算力矩阵、全域互联带宽、142kW 供电与 90% 液冷散热工程指标</p>
-          </div>
-          <button id="close-specs-modal" class="modal-close-btn" title="关闭 (Esc)">✕</button>
-        </div>
-        <div class="modal-tabs" id="specs-modal-tabs"></div>
-        <div class="modal-content" id="specs-modal-content"></div>
+      <div class="nav-quick-launch">
+        <a class="ql-pill nv" href="./gb300.html">GB300</a>
+        <a class="ql-pill nv2" href="./dgx-b200.html">DGX B200</a>
+        <a class="ql-pill hw1" href="./cloudmatrix-384.html">CM 384</a>
+        <a class="ql-pill hw2" href="./ascend-950dt.html">950DT</a>
       </div>
     </div>
-  </div>
+  </header>
 
-  <script type="module" src="/src/main.js"></script>
+  <main class="portal-main">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-badge">WEBGL 3D EXPLODED VIEWS · STRICT UNI/BI BANDWIDTH AUDIT · BEGINNER TO ARCHITECT</div>
+      <h1>把全球四大旗舰 AI 服务器与超节点，<br />拆给你看到每一颗芯片和每一条总线</h1>
+      <p class="hero-sub">
+        覆盖 <strong>NVIDIA Blackwell 阵营</strong>（GB300 NVL72 液冷机柜 / DGX B200 10U 风冷机皇）与
+        <strong>华为昇腾全栈阵营</strong>（CloudMatrix 384 全光 16 柜超节点 / Atlas 650E 昇腾 950DT 14U 8卡风冷）。
+        全部算力区分<strong>稠密/稀疏</strong>、全部带宽严审<strong>单向/双向与 B/s vs b/s</strong>，支持 0–100% 3D 爆炸视图、带宽图谱叠加与小白→架构师三阶拆解。
+      </p>
+
+      <div class="hero-stats-strip">
+        <div class="hstat"><span class="hs-num">4</span><span class="hs-lbl">大主流旗舰架构平台</span></div>
+        <div class="hstat"><span class="hs-num">19</span><span class="hs-lbl">套 3D 整机/主板爆炸视图</span></div>
+        <div class="hstat"><span class="hs-num">100%</span><span class="hs-lbl">单/双向带宽与官方规格核验</span></div>
+        <div class="hstat"><span class="hs-num">0 → 专家</span><span class="hs-lbl">一句秒懂 + 2D 拓扑 + 硬核深潜</span></div>
+      </div>
+
+      <div class="filter-bar" id="platform-filters">
+        <button class="filter-btn active" data-filter="all">全部 4 款旗舰</button>
+        <button class="filter-btn" data-filter="nvidia">NVIDIA Blackwell 阵营</button>
+        <button class="filter-btn" data-filter="huawei">华为昇腾 Ascend 阵营</button>
+        <button class="filter-btn" data-filter="superpod">机柜级超节点 (Scale-Up)</button>
+        <button class="filter-btn" data-filter="server8">标准机房 8卡风冷服务器</button>
+      </div>
+    </section>
+
+    <!-- 4 Platform Interactive Cards -->
+    <section id="platforms" class="platforms-grid"></section>
+
+    <!-- Visual Bar Benchmark Comparison -->
+    <section id="visual-bench" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="sec-kicker">ARCHITECTURE SCALE-UP BENCHMARK</div>
+          <h2>四大平台核心工程尺度直观对比</h2>
+          <p class="sec-desc">切换下方 4 大核心指标，一眼看懂「液冷机柜 vs 8卡风冷」、「铜缆 72 卡 vs 全光 384 卡」背后的硬核工程权衡。</p>
+        </div>
+        <div class="bench-tabs" id="bench-tabs"></div>
+      </div>
+      <div class="bench-stage" id="bench-stage"></div>
+    </section>
+
+    <!-- 17-Row Audited Full Comparison Matrix -->
+    <section id="compare-matrix" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="sec-kicker">AUDITED 17-DIMENSION SPECIFICATION MATRIX</div>
+          <h2>四大旗舰 17 维全参数横向对比表</h2>
+          <p class="sec-desc">点击表头任意平台名称可直接进入对应的 3D 交互拆解实验室；所有带宽与算力单位均已严格核验对齐。</p>
+        </div>
+        <div class="matrix-filters" id="matrix-filters">
+          <button class="mf-btn active" data-mcat="all">全部 17 维</button>
+          <button class="mf-btn" data-mcat="compute">芯片与算力</button>
+          <button class="mf-btn" data-mcat="interconnect">显存与互联</button>
+          <button class="mf-btn" data-mcat="infra">形态功耗与散热</button>
+        </div>
+      </div>
+      <div class="matrix-table-wrap" id="matrix-table-wrap"></div>
+    </section>
+
+    <!-- Beginner to Master Recommended Study Order -->
+    <section id="learning-path" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="sec-kicker">RECOMMENDED HARDWARE STUDY PATH</div>
+          <h2>推荐学习路线：4 步从小白进阶 AI 算力硬件架构师</h2>
+          <p class="sec-desc">如果你是第一次系统学习 AI 服务器硬件，强烈建议按「标准 8卡机 → 国产新一代 8卡 → 铜缆超节点 → 全光超节点」循序渐进体验：</p>
+        </div>
+      </div>
+      <div class="path-grid" id="path-grid"></div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="footer-inner">
+      <div>AI 算力硬件 3D 交互拆解博物馆 · 纯前端 Three.js WebGL 实时渲染 · 支持单机离线与 GitHub Pages 直接访问</div>
+      <div class="footer-note">数据来源核验：NVIDIA DGX GB300 Reference Architecture / DGX B200 Datasheet / Huawei Atlas 900 A3 &amp; Atlas 650E (hiascend.com) 公开技术文档</div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/portal.js"></script>
 </body>
 </html>

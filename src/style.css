@@ -245,11 +245,54 @@ html, body, #app {
   background: rgba(255, 255, 255, 0.05);
 }
 
+@media (max-width: 1560px) {
+  .top-bar {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .brand-title h1 {
+    font-size: 15px;
+  }
+  .nv-badge {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+  .mode-tabs {
+    gap: 2px;
+    padding: 3px;
+  }
+  .mode-tab {
+    font-size: 10.5px;
+    padding: 5px 6px;
+    gap: 3px;
+  }
+  .tab-icon {
+    font-size: 10.5px;
+  }
+  .plat-switcher {
+    gap: 4px;
+    margin-right: 0;
+  }
+  .plat-home-pill,
+  .plat-drop-btn {
+    padding: 4px 6px;
+    font-size: 10.5px;
+  }
+  .specs-trigger-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .top-right-group {
+    gap: 6px;
+  }
+}
+
 .mode-tab.active {
-  background: linear-gradient(135deg, rgba(118, 185, 0, 0.24), rgba(118, 185, 0, 0.08));
-  border-color: var(--border-nv);
+  background: linear-gradient(135deg, var(--nv-green-glow), rgba(255, 255, 255, 0.05));
+  border-color: var(--nv-green);
   color: #ffffff;
-  box-shadow: 0 0 14px rgba(118, 185, 0, 0.16);
+  box-shadow: 0 0 14px var(--nv-green-glow);
 }
 
 .tab-icon {
@@ -1811,6 +1854,152 @@ html, body, #app {
   line-height: 1.58;
   color: #cbd5e1;
 }
+
+/* ============================================================================
+   4-PLATFORM NAVIGATION SWITCHER (TOP BAR)
+   ============================================================================ */
+.plat-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.plat-home-pill {
+  text-decoration: none;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: #e0f2fe;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 7px;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.plat-home-pill:hover {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: #7dd3fc;
+  color: #fff;
+}
+
+.plat-dropdown {
+  position: relative;
+}
+
+.plat-drop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  color: #f1f5f9;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.plat-drop-btn:hover {
+  border-color: rgba(148, 163, 184, 0.48);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.plat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.plat-caret {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.plat-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 6px;
+  min-width: 232px;
+  background: rgba(8, 13, 21, 0.97);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 11px;
+  padding: 6px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(16px);
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 90;
+}
+
+.plat-menu::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.plat-dropdown:hover .plat-menu,
+.plat-dropdown:focus-within .plat-menu {
+  display: flex;
+}
+
+.plat-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #e2e8f0;
+  transition: background 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.plat-menu-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.plat-menu-item.active {
+  background: var(--nv-green-glow);
+  border-color: var(--nv-green);
+}
+
+.pm-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.pm-sub {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+/* Platform Theme Overrides (Guaranteed to win over :root in bundled CSS) */
+body[data-theme="cm384"] {
+  --nv-green: #e11d48;
+  --nv-green-bright: #fb7185;
+  --nv-green-glow: rgba(225, 29, 72, 0.34);
+  --border-nv: rgba(225, 29, 72, 0.52);
+}
+
+body[data-theme="a950dt"] {
+  --nv-green: #f97316;
+  --nv-green-bright: #fb923c;
+  --nv-green-glow: rgba(249, 115, 22, 0.34);
+  --border-nv: rgba(249, 115, 22, 0.52);
+}
+
 
 
 
