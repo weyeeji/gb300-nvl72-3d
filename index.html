@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 算力硬件 3D 拆解博物馆 — GB300 NVL72 · DGX B200 · CloudMatrix 384 · 昇腾 950DT</title>
+  <script type="module" crossorigin src="./assets/main-CaMxdO9v.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/platformNav-D2Pxs9HK.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-B40b-jOm.css">
+</head>
+<body>
+  <header class="portal-nav">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="brand-cube">◆</span>
+        <div>
+          <div class="nav-kicker">AI INFRASTRUCTURE 3D HARDWARE MUSEUM</div>
+          <div class="nav-title">四大旗舰 AI 算力硬件交互拆解百科</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#platforms" class="nav-link active">四大平台 3D 入口</a>
+        <a href="#visual-bench" class="nav-link">核心指标可视化</a>
+        <a href="#compare-matrix" class="nav-link">17 维官方参数横评</a>
+        <a href="#learning-path" class="nav-link">小白→大师学习路径</a>
+      </nav>
+
+      <div class="nav-quick-launch">
+        <a class="ql-pill nv" href="./gb300.html">GB300</a>
+        <a class="ql-pill nv2" href="./dgx-b200.html">DGX B200</a>
+        <a class="ql-pill hw1" href="./cloudmatrix-384.html">CM 384</a>
+        <a class="ql-pill hw2" href="./ascend-950dt.html">950DT</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-badge">WEBGL 3D EXPLODED VIEWS · STRICT UNI/BI BANDWIDTH AUDIT · BEGINNER TO ARCHITECT</div>
+      <h1>把全球四大旗舰 AI 服务器与超节点，<br />拆给你看到每一颗芯片和每一条总线</h1>
+      <p class="hero-sub">
+        覆盖 <strong>NVIDIA Blackwell 阵营</strong>（GB300 NVL72 液冷机柜 / DGX B200 10U 风冷机皇）与
+        <strong>华为昇腾全栈阵营</strong>（CloudMatrix 384 全光 16 柜超节点 / Atlas 650E 昇腾 950DT 14U 8卡风冷）。
+        全部算力区分<strong>稠密/稀疏</strong>、全部带宽严审<strong>单向/双向与 B/s vs b/s</strong>，支持 0–100% 3D 爆炸视图、带宽图谱叠加与小白→架构师三阶拆解。
+      </p>
+
+      <div class="hero-stats-strip">
+        <div class="hstat"><span class="hs-num">4</span><span class="hs-lbl">大主流旗舰架构平台</span></div>
+        <div class="hstat"><span class="hs-num">19</span><span class="hs-lbl">套 3D 整机/主板爆炸视图</span></div>
+        <div class="hstat"><span class="hs-num">100%</span><span class="hs-lbl">单/双向带宽与官方规格核验</span></div>
+        <div class="hstat"><span class="hs-num">0 → 专家</span><span class="hs-lbl">一句秒懂 + 2D 拓扑 + 硬核深潜</span></div>
+      </div>
+
+      <div class="filter-bar" id="platform-filters">
+        <button class="filter-btn active" data-filter="all">全部 4 款旗舰</button>
+        <button class="filter-btn" data-filter="nvidia">NVIDIA Blackwell 阵营</button>
+        <button class="filter-btn" data-filter="huawei">华为昇腾 Ascend 阵营</button>
+        <button class="filter-btn" data-filter="superpod">机柜级超节点 (Scale-Up)</button>
+        <button class="filter-btn" data-filter="server8">标准机房 8卡风冷服务器</button>
+      </div>
+    </section>
+
+    <!-- 4 Platform Interactive Cards -->
+    <section id="platforms" class="platforms-grid"></section>
+
+    <!-- Visual Bar Benchmark Comparison -->
+    <section id="visual-bench" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="sec-kicker">ARCHITECTURE SCALE-UP BENCHMARK</div>
+          <h2>四大平台核心工程尺度直观对比</h2>
+          <p class="sec-desc">切换下方 4 大核心指标，一眼看懂「液冷机柜 vs 8卡风冷」、「铜缆 72 卡 vs 全光 384 卡」背后的硬核工程权衡。</p>
+        </div>
+        <div class="bench-tabs" id="bench-tabs"></div>
+      </div>
+      <div class="bench-stage" id="bench-stage"></div>
+    </section>
+
+    <!-- 17-Row Audited Full Comparison Matrix -->
+    <section id="compare-matrix" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="sec-kicker">AUDITED 17-DIMENSION SPECIFICATION MATRIX</div>
+          <h2>四大旗舰 17 维全参数横向对比表</h2>
+          <p class="sec-desc">点击表头任意平台名称可直接进入对应的 3D 交互拆解实验室；所有带宽与算力单位均已严格核验对齐。</p>
+        </div>
+        <div class="matrix-filters" id="matrix-filters">
+          <button class="mf-btn active" data-mcat="all">全部 17 维</button>
+          <button class="mf-btn" data-mcat="compute">芯片与算力</button>
+          <button class="mf-btn" data-mcat="interconnect">显存与互联</button>
+          <button class="mf-btn" data-mcat="infra">形态功耗与散热</button>
+        </div>
+      </div>
+      <div class="matrix-table-wrap" id="matrix-table-wrap"></div>
+    </section>
+
+    <!-- Beginner to Master Recommended Study Order -->
+    <section id="learning-path" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="sec-kicker">RECOMMENDED HARDWARE STUDY PATH</div>
+          <h2>推荐学习路线：4 步从小白进阶 AI 算力硬件架构师</h2>
+          <p class="sec-desc">如果你是第一次系统学习 AI 服务器硬件，强烈建议按「标准 8卡机 → 国产新一代 8卡 → 铜缆超节点 → 全光超节点」循序渐进体验：</p>
+        </div>
+      </div>
+      <div class="path-grid" id="path-grid"></div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="footer-inner">
+      <div>AI 算力硬件 3D 交互拆解博物馆 · 纯前端 Three.js WebGL 实时渲染 · 支持单机离线与 GitHub Pages 直接访问</div>
+      <div class="footer-note">数据来源核验：NVIDIA DGX GB300 Reference Architecture / DGX B200 Datasheet / Huawei Atlas 900 A3 &amp; Atlas 650E (hiascend.com) 公开技术文档</div>
+    </div>
+  </footer>
+
+</body>
+</html>
